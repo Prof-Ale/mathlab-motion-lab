@@ -7,7 +7,7 @@ const root1=viewport.toScreen(1,0),root3=viewport.toScreen(3,0),vertex=viewport.
 export function renderQuadraticScene(ctx,scene,filmState){
  const {id,progress,data}=scene;
  drawText(ctx,data.title,120,100,{size:42,color:"#172b4d"});
- drawText(ctx,data.subtitle,120,158,{size:24,weight:400,color:"#536273"});
+ // Keep the closing credit below the plot so the parabola cannot cross it.\n const subtitleY=id==="closing"?1020:158;\n drawText(ctx,data.subtitle,120,subtitleY,{size:24,weight:400,color:"#536273"});
  if(id==="opening")return;
  drawText(ctx,"y",1780,485,{size:22});
  drawGrid(ctx,viewport);
