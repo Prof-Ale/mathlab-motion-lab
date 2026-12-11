@@ -1,14 +1,14 @@
 # Decisões técnicas v0.1
 
-## 1. Separar relógio de renderização
+## 1. Relógio e renderização
 
-O estado de um quadro é calculado a partir de um instante explícito. O motor não consulta `Date`, `performance.now()` nem `Math.random()` durante a resolução das cenas.
+O estado de um quadro é calculado a partir de um instante explícito. O núcleo não consulta `Date`, `performance.now()` nem `Math.random()` ao resolver cenas.
 
-A reprodução em tempo real poderá usar `requestAnimationFrame` como agendador visual, mas o timestamp recebido deverá alimentar o relógio do filme. A taxa de atualização do monitor não pode alterar a velocidade conceitual da animação. A API é de chamada única por quadro e pode ser suspensa em abas ocultas, portanto não deve ser tratada como relógio autônomo. Consulte MDN: https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame.
+A reprodução em tempo real poderá usar `requestAnimationFrame` como agendador visual. O timestamp recebido deve alimentar o relógio do filme; a taxa de atualização do monitor não pode alterar a velocidade conceitual. A API agenda uma chamada por quadro e pode ser suspensa em abas ocultas. Consulte MDN: https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame.
 
-## 2. Tempo quantizado
+## 2. Tempo exato e quadro de exibição
 
-O motor trabalha com segundos e converte instantes para o quadro mais próximo conforme o FPS declarado. A quantização torna explícito o estado do quadro e favorece repetibilidade.
+O contrato preserva o instante em segundos solicitado por `renderAt(seconds)`. O índice de quadro mais próximo é metadado de apresentação, não uma substituição do tempo exato. Isso permite busca precisa, inspeção e sincronização. Uma futura exportação a FPS fixo fará amostragem explícita dessa linha temporal.
 
 ## 3. Intervalos de cena
 
@@ -16,7 +16,7 @@ Cada cena usa intervalo semiaberto `[start, end)`: o início pertence à cena e 
 
 ## 4. Responsabilidades
 
-O Scene Engine resolve quais cenas estão ativas e seus tempos locais. Ele não desenha, não reproduz áudio e não define fórmulas matemáticas. Essas responsabilidades pertencem a módulos próprios.
+O Scene Engine resolve quais cenas estão ativas e seus tempos locais. Não desenha, não reproduz áudio e não define fórmulas matemáticas. Essas responsabilidades pertencem a módulos próprios.
 
 ## 5. Relação com Lightbox Test
 
@@ -26,8 +26,8 @@ O Motion Lab não deve copiar automaticamente seus elementos de marcação, anim
 
 ## 6. Movimento contínuo e animação em twos
 
-A referência distingue movimento suave de câmera, lápis e luz de desenhos que avançam em twos. O Motion Lab deve preservar essa distinção: propriedades contínuas são interpoladas; etapas discretas, como troca de desenho, amostragem ou estado de demonstração, usam passos deliberados e regulares. Não se deve impor movimento contínuo onde isso prejudique a precisão matemática ou a leitura.
+A referência distingue movimento suave de câmera, lápis e luz de desenhos que avançam em twos. O Motion Lab preservará essa distinção: propriedades contínuas são interpoladas; etapas discretas, como troca de desenho, amostragem ou estado de demonstração, usam passos deliberados e regulares. Não se deve impor movimento contínuo onde isso prejudique a precisão matemática ou a leitura.
 
 ## 7. Áudio
 
-O áudio deverá compartilhar a mesma linha temporal do filme. O Scene Engine não agenda sons. Um Audio Engine futuro deverá aceitar eventos temporais declarativos e oferecer reprodução e renderização offline com o mesmo modelo de eventos.
+O áudio deverá compartilhar a mesma linha temporal do filme. O Scene Engine não agenda sons. Um Audio Engine futuro aceitará eventos temporais declarativos e oferecerá reprodução e renderização offline com o mesmo modelo de eventos.
