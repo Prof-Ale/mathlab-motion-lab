@@ -16,7 +16,12 @@ export function renderQuadraticScene(ctx,scene,filmState){
   drawText(ctx,"a = 1  |  b = −4  |  c = 3",120,970,{size:25,color:"#1769aa"});
   return;
  }
+ ctx.save();
+ ctx.beginPath();
+ ctx.rect(viewport.padding,viewport.padding,viewport.plotWidth,viewport.plotHeight);
+ ctx.clip();
  drawPolyline(ctx,curve,{color:"#1769aa",width:7,progress:id==="graph"?progress:1});
+ ctx.restore();
  if(id==="roots"||id==="vertex"||id==="closing"){
   drawPoint(ctx,root1,{label:"(1, 0)"});
   drawPoint(ctx,root3,{label:"(3, 0)"});
