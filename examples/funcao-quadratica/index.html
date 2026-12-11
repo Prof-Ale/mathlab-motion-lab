@@ -15,7 +15,7 @@
 <canvas id="film" width="1920" height="1080" role="img" aria-label="Gráfico cartesiano da parábola f de x igual a x ao quadrado menos quatro x mais três. As raízes são um e três, o vértice é dois menos um e o intercepto vertical é zero três."></canvas>
 <div class="controls">
 <button id="play" type="button">Reproduzir</button><button id="pause" type="button">Pausar</button><button id="restart" type="button">Reiniciar</button>
-<label for="seek">Linha do tempo</label><input id="seek" type="range" min="0" max="44" step="0.01" value="0"><output id="time" for="seek">0,00 s</output>
+<label for="seek">Linha do tempo</label><input id="seek" type="range" min="0" max="45" step="0.01" value="0"><output id="time" for="seek">0,00 s</output>
 </div></section>
 <p class="note">A animação pode ser pausada e percorrida manualmente. O conteúdo matemático permanece disponível sem áudio.</p>
 </main>
@@ -23,7 +23,7 @@
 import {createSceneEngine} from "../../src/scene-engine.js";
 import {createAnimationEngine,createPlaybackController} from "../../src/animation-engine.js";
 import {scenes} from "./model.js";import {renderQuadraticScene} from "./render.js";
-const duration=44,canvas=document.querySelector("#film"),seek=document.querySelector("#seek"),time=document.querySelector("#time");
+const duration=45,canvas=document.querySelector("#film"),seek=document.querySelector("#seek"),time=document.querySelector("#time");
 const sceneEngine=createSceneEngine({fps:30,duration,scenes});
 const animation=createAnimationEngine({canvas,sceneEngine,renderScene:renderQuadraticScene});
 const playback=createPlaybackController({renderAt(t){animation.renderAt(t);seek.value=String(t);time.value=`${t.toFixed(2).replace(".",",")} s`;},duration});

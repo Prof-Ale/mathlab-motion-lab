@@ -9,7 +9,7 @@ Mudanças relevantes do MathLab Motion Lab serão registradas aqui.
 - Primitivas de desenho para grade, eixos, polilinhas, pontos e textos.
 - Transformações geométricas entre coordenadas de mundo e de tela.
 - Controlador de reprodução com play, pause, seek, restart e dispose.
-- Demonstração web integrada da função quadrática com 44 segundos de linha temporal.
+- Demonstração web integrada da função quadrática com 45 segundos de linha temporal.
 - Testes de geometria, amostragem, matemática e reprodução.
 
 ### Limitações
