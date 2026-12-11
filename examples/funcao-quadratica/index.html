@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Animação didática da função quadrática f(x) = x² − 4x + 3, com expressão, raízes, vértice e gráfico.">
+<title>MathLab Motion Lab | Função quadrática</title>
+<style>
+:root{color-scheme:light;--ink:#172b4d;--muted:#536273;--paper:#fbfaf7;--line:#d8d5ce;--accent:#1769aa}
+*{box-sizing:border-box}body{margin:0;padding:24px;font-family:system-ui,sans-serif;background:#f0eee9;color:var(--ink)}main{max-width:1200px;margin:auto}h1{font-size:clamp(1.4rem,3vw,2.2rem);margin:0 0 6px}p{color:var(--muted);margin:0 0 18px}.stage{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 8px 30px #172b4d12}canvas{display:block;width:100%;height:auto;aspect-ratio:16/9}.controls{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:14px}.controls button{border:1px solid var(--line);border-radius:8px;background:white;padding:9px 15px;font:inherit;color:var(--ink);cursor:pointer}.controls button:focus-visible,input:focus-visible{outline:3px solid #1769aa;outline-offset:3px}.controls input{flex:1;min-width:180px;accent-color:var(--accent)}output{font-variant-numeric:tabular-nums;min-width:92px;text-align:right}.note{font-size:.9rem;margin-top:12px}
+</style>
+</head>
+<body><main>
+<h1>Função quadrática</h1><p>Da expressão algébrica aos pontos que definem a parábola.</p>
+<section class="stage" aria-label="Animação da função quadrática">
+<canvas id="film" width="1920" height="1080" role="img" aria-label="Gráfico cartesiano da parábola f de x igual a x ao quadrado menos quatro x mais três. As raízes são um e três, o vértice é dois menos um e o intercepto vertical é zero três."></canvas>
+<div class="controls">
+<button id="play" type="button">Reproduzir</button><button id="pause" type="button">Pausar</button><button id="restart" type="button">Reiniciar</button>
+<label for="seek">Linha do tempo</label><input id="seek" type="range" min="0" max="45" step="0.01" value="0"><output id="time" for="seek">0,00 s</output>
+</div></section>
+<p class="note">A animação pode ser pausada e percorrida manualmente. O conteúdo matemático permanece disponível sem áudio.</p>
+</main>
+<script type="module">
+import {createSceneEngine} from "../../src/scene-engine.js";
+import {createAnimationEngine,createPlaybackController} from "../../src/animation-engine.js";
+import {scenes} from "./model.js";import {renderQuadraticScene} from "./render.js";
+const duration=45,canvas=document.querySelector("#film"),seek=document.querySelector("#seek"),time=document.querySelector("#time");
+const sceneEngine=createSceneEngine({fps:30,duration,scenes});
+const animation=createAnimationEngine({canvas,sceneEngine,renderScene:renderQuadraticScene});
+const playback=createPlaybackController({renderAt(t){animation.renderAt(t);seek.value=String(t);time.value=`${t.toFixed(2).replace(".",",")} s`;},duration});
+document.querySelector("#play").addEventListener("click",()=>playback.play());
+document.querySelector("#pause").addEventListener("click",()=>playback.pause());
+document.querySelector("#restart").addEventListener("click",()=>playback.restart());
+seek.addEventListener("input",()=>{playback.pause();playback.seek(Number(seek.value));});
+animation.renderAt(0);
+</script>
+</body></html>

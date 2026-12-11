@@ -8,29 +8,32 @@ O MathLab Motion Lab é o laboratório de concepção, produção e validação 
 
 ## Estado do projeto
 
-- Versão: **0.1.0**
-- Fase: experimental
-- Repositório independente do MathLab Aulas Visuais
-- Primeiro núcleo técnico: Scene Engine determinístico
-
-Os motores ainda são experimentais. A presença de testes aprovados não equivale à validação integral de uma produção audiovisual.
+- Versão: **0.2.0 experimental**
+- Núcleos implementados: Scene Engine e Animation Engine Canvas 2D.
+- Primeiro caso integrado: função quadrática `f(x) = x² − 4x + 3`.
+- Áudio e exportação de vídeo ainda não implementados.
 
 ## Estrutura
 
-- `src/core/`: utilitários temporais puros.
+- `src/core/`: utilitários temporais e geométricos puros.
 - `src/scene-engine.js`: validação e resolução temporal de cenas.
-- `engines/`: pontos de extensão para animação, áudio e cenas.
-- `templates/`: modelos de composição.
-- `examples/`: casos didáticos.
-- `tests/`: validações matemáticas, visuais e de runtime.
-- `docs/`: arquitetura, especificações, pedagogia e decisões técnicas.
-- `references/`: fontes e proveniência.
+- `src/animation-engine.js`: renderização por instante e controlador de reprodução.
+- `src/canvas2d.js`: primitivas de desenho Canvas 2D.
+- `examples/funcao-quadratica/`: modelo matemático, roteiro, renderização e demonstração web.
+- `tests/`: testes de tempo, geometria, matemática e reprodução.
+- `docs/`: arquitetura, especificações, pedagogia, identidade visual e decisões técnicas.
 
-## Primeiro experimento
+## Executar a demonstração
 
-Função quadrática: `f(x) = x² − 4x + 3`. O caso articula expressão, coeficientes, raízes, vértice e gráfico.
+Sirva a raiz do repositório por HTTP para permitir os módulos ES do navegador:
 
-## Desenvolvimento
+```bash
+npx serve .
+```
+
+Abra `/examples/funcao-quadratica/` no navegador. A demonstração oferece reprodução, pausa, reinício e busca temporal.
+
+## Testes
 
 Requisitos: Node.js 20 ou superior.
 
@@ -38,7 +41,15 @@ Requisitos: Node.js 20 ou superior.
 npm test
 ```
 
-O Scene Engine oferece `createSceneEngine({ fps, duration, scenes })` e `renderAt(seconds)`. O instante solicitado é preservado em segundos; o índice de quadro mais próximo é apenas metadado. Veja [decisões técnicas v0.1](docs/decisoes-tecnicas-v0.1.md).
+## Contratos centrais
+
+`createSceneEngine({ fps, duration, scenes })` resolve cenas ativas em `renderAt(seconds)`, preservando o instante exato. `createAnimationEngine({ canvas, sceneEngine, renderScene })` redesenha o quadro solicitado sem consultar relógio externo. `createPlaybackController` usa o timestamp de `requestAnimationFrame` para avançar o relógio do filme, não a contagem de callbacks.
+
+A dimensão lógica padrão da animação é 1920 × 1080. A geometria matemática é calculada em coordenadas de mundo e convertida para coordenadas de tela por `createViewport`.
+
+## Validação e limites
+
+Os testes automatizados verificam contratos temporais, transformações geométricas, amostragem da função, valores notáveis da parábola e controlador de reprodução. Eles não substituem inspeção visual em diferentes navegadores, dispositivos ou resoluções. A demonstração deve ser avaliada visualmente antes de ser considerada pronta para uso didático em produção.
 
 ## Documentação
 
