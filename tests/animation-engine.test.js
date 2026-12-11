@@ -1,0 +1,14 @@
+import test from "node:test";import assert from "node:assert/strict";
+import {createViewport,sampleFunction} from "../src/core/geometry.js";
+import {createAnimationEngine,createPlaybackController} from "../src/animation-engine.js";
+import {createSceneEngine} from "../src/scene-engine.js";
+import {quadratic,scenes} from "../examples/funcao-quadratica/model.js";
+function mockContext(){return{calls:[],save(){},restore(){},fillRect(){},beginPath(){},moveTo(){},lineTo(){},stroke(){},fill(){},arc(){},fillText(){},setLineDash(){}};}
+function mockCanvas(){const ctx=mockContext();return{width:0,height:0,getContext(type){return type==="2d"?ctx:null;},ctx};}
+test("viewport maps world origin and round trips coordinates",()=>{const v=createViewport({width:1000,height:600,xMin:-5,xMax:5,yMin:-3,yMax:3,padding:50});assert.deepEqual(v.toScreen(0,0),{x:500,y:300});const q=v.toWorld(...Object.values(v.toScreen(2,-1)));assert.ok(Math.abs(q.x-2)<1e-12);assert.ok(Math.abs(q.y+1)<1e-12);});
+test("viewport rejects invalid bounds",()=>assert.throws(()=>createViewport({width:100,height:100,xMin:1,xMax:1,yMin:0,yMax:1}),/inválidos/));
+test("function sampling includes both endpoints and exact values",()=>{const p=sampleFunction(x=>x*x-4*x+3,-1,5,7);assert.equal(p.length,7);assert.equal(p[1].x,0);assert.equal(p[1].y,3);assert.equal(p[3].x,2);assert.equal(p[3].y,-1);});
+test("quadratic model has correct roots, vertex and intercept",()=>{assert.equal(quadratic.evaluate(1),0);assert.equal(quadratic.evaluate(3),0);assert.equal(quadratic.evaluate(2),-1);assert.equal(quadratic.evaluate(0),3);});
+test("animation renderAt is deterministic and sets logical canvas size",()=>{const canvas=mockCanvas(),se=createSceneEngine({fps:30,duration:44,scenes});const a=createAnimationEngine({canvas,sceneEngine:se,renderScene(ctx,s){ctx.calls.push([s.id,s.progress]);},logicalWidth:1920,logicalHeight:1080});const first=a.renderAt(14.25);a.renderAt(2);const second=a.renderAt(14.25);assert.equal(canvas.width,1920);assert.deepEqual(first,second);assert.equal(canvas.ctx.calls.at(-1)[0],"graph");});
+test("playback advances by timestamps, supports pause and seek",()=>{let q=[],id=1;const rendered=[];const requestFrame=cb=>{const n=id++;q.push([n,cb]);return n;};const cancelFrame=n=>{q=q.filter(x=>x[0]!==n);};const c=createPlaybackController({renderAt:t=>rendered.push(t),duration:5,requestFrame,cancelFrame});c.play();let[,cb]=q.shift();cb(1000);[,cb]=q.shift();cb(2500);assert.equal(c.currentTime,1.5);c.pause();assert.equal(c.isPlaying,false);c.seek(4.25);assert.equal(rendered.at(-1),4.25);c.restart();assert.equal(c.currentTime,0);});
+test("playback clamps to duration and stops",()=>{let q=[],id=0;const c=createPlaybackController({renderAt(){},duration:2,requestFrame:cb=>{q.push(cb);return ++id;},cancelFrame(){}});c.play();q.shift()(100);q.shift()(3100);assert.equal(c.currentTime,2);assert.equal(c.isPlaying,false);});

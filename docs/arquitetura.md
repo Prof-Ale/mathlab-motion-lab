@@ -9,35 +9,48 @@ Separar conteúdo pedagógico, roteiro, linha temporal, renderização, áudio e
 - **Modelo pedagógico:** objetivo, público, conhecimentos prévios, conceitos e representações.
 - **Scene Engine:** valida intervalos, resolve cenas ativas e calcula tempo local.
 - **Animation Engine:** desenha formas, textos, gráficos, trajetórias, camadas e transições.
-- **Audio Engine:** administra eventos sonoros, trilhas, efeitos, sincronização e renderização.
-- **Validação:** verifica matemática, tempo, visual, acessibilidade e runtime.
+- **Audio Engine:** camada futura para eventos sonoros sincronizados à linha temporal.
+- **Validação:** verifica matemática, tempo, geometria, visual, acessibilidade e runtime.
 
-## Implementação inicial
+## Scene Engine
 
-O primeiro núcleo está em `src/scene-engine.js`, com utilitários em `src/core/time.js`.
+`src/scene-engine.js` valida e ordena cenas. `renderAt(seconds)` devolve o instante solicitado, o índice de quadro mais próximo e as cenas ativas com tempo local e progresso normalizado. Os intervalos são semiabertos `[start, end)`. Sobreposições são permitidas para camadas intencionais.
 
-`createSceneEngine({ fps, duration, scenes })` valida e ordena a linha temporal. `renderAt(seconds)` devolve o instante solicitado, o índice de quadro mais próximo e as cenas ativas com tempo local e progresso normalizado.
+## Animation Engine Canvas 2D
 
-Os intervalos são semiabertos: `[start, end)`. O início pertence à cena; o fim não. Sobreposições são permitidas para camadas intencionais.
+`src/animation-engine.js` recebe um Canvas, um Scene Engine e uma função `renderScene(ctx, scene, filmState)`. Cada chamada a `renderAt(seconds)` limpa o quadro e desenha novamente as cenas ativas. O motor não usa relógio do sistema, contagem de quadros anteriores ou estado visual acumulado como fonte de verdade.
 
-## Princípio temporal
+`src/canvas2d.js` contém primitivas de desenho. `src/core/geometry.js` contém transformações entre coordenadas matemáticas e coordenadas de tela, além de amostragem de funções. A geometria lógica é independente da resolução física do dispositivo.
 
-O estado visual deve poder ser reconstruído a partir de um instante explícito. O núcleo não deve depender do relógio do sistema, da ordem anterior de renderização ou de aleatoriedade não controlada.
+## Playback
 
-A reprodução em tempo real pode usar `requestAnimationFrame` como agendador de desenho. Ele não deve ser a fonte da verdade temporal. A documentação da API informa que callbacks podem ser pausados em abas ocultas e que a frequência acompanha a atualização do monitor: https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame.
+`createPlaybackController` encapsula reproduzir, pausar, buscar, reiniciar e descartar. `requestAnimationFrame` agenda a atualização visual. O timestamp recebido determina o tempo decorrido do filme; a taxa de atualização do monitor não altera a velocidade da animação. Ao pausar ou buscar, o controlador reconstrói o quadro pelo instante explícito.
 
-## Separação de responsabilidades
+## Caso integrado: função quadrática
+
+O exemplo `examples/funcao-quadratica/` separa:
+
+- `model.js`: coeficientes, função, raízes, vértice, intercepto e cenas.
+- `render.js`: composição gráfica de cada cena.
+- `index.html`: interface de reprodução, pausa, reinício e busca.
+
+A função é `f(x) = x² − 4x + 3`, com raízes 1 e 3, vértice (2, −1), eixo de simetria x = 2 e intercepto vertical (0, 3).
+
+## Princípios de implementação
 
 - Dados matemáticos não ficam escondidos em comandos de desenho.
-- A cena descreve o que aparece e quando.
-- O motor visual determina como desenhar.
-- O áudio consome a mesma linha temporal, sem comandar a verdade do quadro.
+- O modelo descreve o conteúdo; a cena define quando aparece; o renderer determina como desenhar.
+- A mesma chamada de renderização no mesmo instante deve produzir o mesmo estado visual.
+- O áudio futuro consumirá a mesma linha temporal sem comandar o estado do quadro.
 - Testes matemáticos independem da aparência.
+
+## Limitações atuais
+
+Ainda não há Audio Engine, exportação de vídeo, editor visual, adaptação automática de densidade de pixels nem suíte de regressão visual em navegador. Os testes de Canvas usam contexto simulado e verificam o contrato de chamadas, não a qualidade estética dos pixels.
 
 ## Próximas etapas
 
-1. Definir o contrato de objetos visuais e camadas.
-2. Implementar Animation Engine com Canvas 2D e renderização por instante.
-3. Criar o primeiro adaptador de reprodução usando `requestAnimationFrame`.
-4. Implementar Audio Engine orientado a eventos temporais.
-5. Criar renderizador de quadros e pipeline de exportação após validar o protótipo.
+1. Auditoria visual em navegadores e tamanhos de tela distintos.
+2. Refinar transições e composição com base na inspeção de quadros.
+3. Implementar Audio Engine orientado a eventos temporais.
+4. Criar pipeline de renderização e exportação após validar o protótipo.
