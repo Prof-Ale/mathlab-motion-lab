@@ -1,6 +1,14 @@
-import { clamp, assertPositiveFinite } from "./time.js";
+export function assertPositiveFinite(value, label) {
+  if (!Number.isFinite(value) || value <= 0) {
+    throw new TypeError(`${label} deve ser um número finito maior que zero.`);
+  }
+}
 
-/** Resolve an exact time in seconds and its nearest display-frame index. */
+export function clamp(value, min, max) {
+  return Math.min(max, Math.max(min, value));
+}
+
+/** Resolve um instante exato e seu índice de quadro mais próximo. */
 export function resolveTime(seconds, fps, duration) {
   if (!Number.isFinite(seconds)) {
     throw new TypeError("O instante deve ser um número finito.");
