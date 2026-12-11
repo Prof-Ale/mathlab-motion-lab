@@ -32,7 +32,7 @@ export function validateScenes(scenes, duration) {
 export function resolveScenesAt(scenes, seconds, fps, duration) {
   const { frame, time } = resolveTime(seconds, fps, duration);
   const activeScenes = scenes
-    .filter(scene => time >= scene.start && time < scene.end)
+    .filter(scene => time >= scene.start && (time < scene.end || (time === duration && scene.end === duration && scene.holdAtEnd === true)))
     .map(scene => Object.freeze({
       id: scene.id,
       start: scene.start,
