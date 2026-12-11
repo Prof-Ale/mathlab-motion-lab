@@ -86,3 +86,54 @@ A revisão automatizada do Codex para o commit `e3110d19` não foi concluída po
 ## Limitações
 
 Validação feita em Chromium; não incluiu outros motores, leitor de tela real ou exportação de vídeo. A captura mobile confirma a composição, mas não substitui avaliação tipográfica dedicada para uso prolongado em telas pequenas.
+
+---
+
+## Adendo de 2026-12-11 — evidências visuais recuperadas e reproduzidas
+
+Este adendo **não substitui** o texto histórico acima. As capturas citadas pelo executor anterior não foram preservadas; as dez imagens abaixo foram **regeradas do zero** a partir do código atual e inspecionadas individualmente.
+
+**Commit efetivamente validado (HEAD da branch):** `a2395765bfa79e7b4017c8f7bb58945feacc64cc`.  
+`git diff e3110d1 HEAD` altera apenas este relatório; o código de produção é idêntico ao do commit de código `e3110d19ef757d0ad95b8b8e62e7fb838a265169`. Nenhum arquivo de produção foi modificado neste adendo.
+
+### Ambiente
+
+Chromium 158.0.8127.107 (headless, Linux) via Playwright Python 1.63.0; Node v22.23.5, npm 10.9.9; servidor `python3 -m http.server` em 127.0.0.1; `deviceScaleFactor=1`; captura da viewport, com o instante definido pelo controle de linha do tempo (`#seek`, evento `input`).
+
+### `npm test` (saída real)
+
+`tests 19`, `pass 19`, `fail 0`, `cancelled 0`, `skipped 0`. Saída completa em `outputs/validacao-final-pr3/npm-test-output.txt`.
+
+### Evidências
+
+Pasta `outputs/validacao-final-pr3/`: dez PNGs (`1920x1080`, `1366x768`, `1024x768`, `768x1024`, `390x844`, cada uma em `44_9s` e `45s`), `audit-results.json` e `npm-test-output.txt`. As dimensões efetivas de cada PNG coincidem com a resolução do nome.
+
+### Resultado da inspeção visual (pixels das imagens geradas)
+
+| Critério | Resultado |
+|---|---|
+| Crédito na posição correta | Aprovado nas 10: abaixo da área plotável (y lógico 1020; área termina em 960). |
+| Colisão parábola × crédito | Aprovado nas 10: 0 pixels da cor da curva na faixa do crédito. |
+| Cena final em 44,9 s e 45 s | Aprovado nas 10. |
+| Curva, raízes, vértice, intercepto | Aprovado nas 10. |
+| Cortes e overflow | Sem overflow horizontal. Em 1366×768 a base do cartão e os controles ficam abaixo da dobra (a página rola). |
+| Sobreposições | **Ressalva:** o título encosta no topo da área plotável (folga ≈2–3 px em 1920×1080; o rótulo `5` fica colado ao título) e a curva atravessa o parêntese de abertura do rótulo `(3, 0)`. |
+| Eixos e rótulos | **Ressalva:** o rótulo `y` fica solto, dentro da área plotável, longe do eixo y, e não há rótulo `x`. |
+| Legibilidade | 1920×1080 e 1366×768 legíveis; 1024×768 no limite; 768×1024 rótulos de ticks e de pontos quase ilegíveis; **390×844 reprovado em legibilidade:** crédito, ticks e rótulos de pontos viram manchas. |
+
+### Divergências em relação ao relatório histórico
+
+O texto acima afirma "Eixos e rótulos sem sobreposição crítica — Aprovado" e rótulos em 390×844 "pequenos, mas não cortados". As imagens regeradas mostram que, em 390×844, o crédito e os rótulos não são legíveis, e que há os contatos descritos acima. Os pontos não são regressões da correção do P2 e não foram corrigidos nesta etapa.
+
+### Verificações de navegador e controles
+
+- Execução limpa (sem sonda de pixels): 0 mensagens de console, 0 `pageerror`, 0 requisições falhas, 40 respostas HTTP, todas `200`. Na execução de captura houve 5 avisos `willReadFrequently`, causados pela sonda `getImageData` da própria auditoria.
+- Reproduzir: 0 → 1,18 s em 1,2 s. Pausar: congelou em 1,23 s e permaneceu estável. Reiniciar: 0,00 s. Busca em 28: `28,00 s`. Busca em 45: `45,00 s`.
+
+### Classificação
+
+**APROVADO COM RESSALVAS.** O apontamento P2 (crédito × parábola) está confirmado nos pixels de dez capturas reais. As ressalvas acima, em especial a legibilidade em 390×844, são defeitos reproduzíveis que ficam para correção posterior; este adendo não autoriza merge por si só.
+
+### Limitações
+
+Apenas Chromium; sem outros motores, leitor de tela ou exportação de vídeo. A inspeção visual foi feita por Claude abrindo cada PNG e ampliando trechos; não substitui revisão humana. A revisão automatizada do Codex continua não concluída.

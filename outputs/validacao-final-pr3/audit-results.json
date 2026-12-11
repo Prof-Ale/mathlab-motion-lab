@@ -1,0 +1,497 @@
+{
+  "schema": "1",
+  "repository": "Prof-Ale/mathlab-motion-lab",
+  "branch": "fix/final-scene-rendering-qa",
+  "pull_request": 3,
+  "head_commit_validated": "a2395765bfa79e7b4017c8f7bb58945feacc64cc",
+  "validated_code_commit_reference": "e3110d19ef757d0ad95b8b8e62e7fb838a265169",
+  "note_commits": "O HEAD validado (a239576) difere de e3110d1 apenas em docs/relatorio-validacao-final-pr3.md (git diff --stat). O código de produção é idêntico.",
+  "production_code_modified": false,
+  "environment": {
+    "chromium": "158.0.8127.107",
+    "playwright_python": "1.63.0",
+    "node": "v22.23.5",
+    "npm": "10.9.9",
+    "server": "python3 -m http.server (127.0.0.1)",
+    "url": "http://127.0.0.1:8765/examples/funcao-quadratica/index.html",
+    "device_scale_factor": 1,
+    "screenshot": "viewport (full_page=False), tempo ajustado pelo controle #seek com evento input"
+  },
+  "npm_test": {
+    "command": "npm test",
+    "tests": 19,
+    "pass": 19,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "raw_output_file": "npm-test-output.txt"
+  },
+  "captures": [
+    {
+      "resolution": "1920x1080",
+      "requested_time_s": 44.9,
+      "file": "1920x1080-44_9s.png",
+      "effective_image_size_px": {
+        "width": 1920,
+        "height": 1080
+      },
+      "canvas_rect_css_px": {
+        "x": 361,
+        "y": 111,
+        "w": 1198,
+        "h": 673.875
+      },
+      "page_scroll": {
+        "sw": 1920,
+        "cw": 1920,
+        "sh": 1080,
+        "ch": 1080
+      },
+      "ui_time_readout": "44,90 s",
+      "pixel_checks": {
+        "blue_curve_pixels_in_credit_band": 0,
+        "credit_text_pixels": 946,
+        "credit_x_range_canvas_px": [
+          122,
+          350
+        ]
+      },
+      "verification_result": "aprovado_com_ressalvas",
+      "observations": [
+        "Crédito 'MathLab Motion Lab' em y lógico 1020 (abaixo da área plotável, que termina em 960): presente e legível.",
+        "Sem pixels da cor da curva (#1769aa) na faixa do crédito (linhas 985–1055 do canvas): 0.",
+        "Cena final visível; curva completa, raízes (1,0) e (3,0), vértice V(2,−1), intercepto (0,3) e eixo de simetria presentes.",
+        "Sem corte ou overflow horizontal.",
+        "Legível. Rótulos de ticks pequenos (~11 px na tela) porém legíveis.",
+        "Título 'UMA EXPRESSÃO. UMA CURVA. UMA IDEIA.' encosta no topo da área plotável (folga ≈2–3 px no 1920×1080; o rótulo '5' do eixo y fica colado ao título) e a curva nasce logo abaixo do título sem cruzá-lo. A curva atravessa o parêntese de abertura do rótulo '(3, 0)'. O rótulo 'y' fica solto à direita, dentro da área plotável, e não há rótulo 'x'."
+      ]
+    },
+    {
+      "resolution": "1920x1080",
+      "requested_time_s": 45,
+      "file": "1920x1080-45s.png",
+      "effective_image_size_px": {
+        "width": 1920,
+        "height": 1080
+      },
+      "canvas_rect_css_px": {
+        "x": 361,
+        "y": 111,
+        "w": 1198,
+        "h": 673.875
+      },
+      "page_scroll": {
+        "sw": 1920,
+        "cw": 1920,
+        "sh": 1080,
+        "ch": 1080
+      },
+      "ui_time_readout": "45,00 s",
+      "pixel_checks": {
+        "blue_curve_pixels_in_credit_band": 0,
+        "credit_text_pixels": 946,
+        "credit_x_range_canvas_px": [
+          122,
+          350
+        ]
+      },
+      "verification_result": "aprovado_com_ressalvas",
+      "observations": [
+        "Crédito 'MathLab Motion Lab' em y lógico 1020 (abaixo da área plotável, que termina em 960): presente e legível.",
+        "Sem pixels da cor da curva (#1769aa) na faixa do crédito (linhas 985–1055 do canvas): 0.",
+        "Cena final visível; curva completa, raízes (1,0) e (3,0), vértice V(2,−1), intercepto (0,3) e eixo de simetria presentes.",
+        "Sem corte ou overflow horizontal.",
+        "Legível. Rótulos de ticks pequenos (~11 px na tela) porém legíveis.",
+        "Título 'UMA EXPRESSÃO. UMA CURVA. UMA IDEIA.' encosta no topo da área plotável (folga ≈2–3 px no 1920×1080; o rótulo '5' do eixo y fica colado ao título) e a curva nasce logo abaixo do título sem cruzá-lo. A curva atravessa o parêntese de abertura do rótulo '(3, 0)'. O rótulo 'y' fica solto à direita, dentro da área plotável, e não há rótulo 'x'."
+      ]
+    },
+    {
+      "resolution": "1366x768",
+      "requested_time_s": 44.9,
+      "file": "1366x768-44_9s.png",
+      "effective_image_size_px": {
+        "width": 1366,
+        "height": 768
+      },
+      "canvas_rect_css_px": {
+        "x": 84,
+        "y": 111,
+        "w": 1198,
+        "h": 673.875
+      },
+      "page_scroll": {
+        "sw": 1366,
+        "cw": 1366,
+        "sh": 925,
+        "ch": 768
+      },
+      "ui_time_readout": "44,90 s",
+      "pixel_checks": {
+        "blue_curve_pixels_in_credit_band": 0,
+        "credit_text_pixels": 946,
+        "credit_x_range_canvas_px": [
+          122,
+          350
+        ]
+      },
+      "verification_result": "aprovado_com_ressalvas",
+      "observations": [
+        "Crédito 'MathLab Motion Lab' em y lógico 1020 (abaixo da área plotável, que termina em 960): presente e legível.",
+        "Sem pixels da cor da curva (#1769aa) na faixa do crédito (linhas 985–1055 do canvas): 0.",
+        "Cena final visível; curva completa, raízes (1,0) e (3,0), vértice V(2,−1), intercepto (0,3) e eixo de simetria presentes.",
+        "Sem corte ou overflow horizontal.",
+        "Viewport de 768 px corta a base do cartão: o crédito fica visível (y≈747) mas os controles ficam abaixo da dobra (scrollHeight 925); a página rola, sem overflow horizontal.",
+        "Rótulos de ticks pequenos porém legíveis.",
+        "Título 'UMA EXPRESSÃO. UMA CURVA. UMA IDEIA.' encosta no topo da área plotável (folga ≈2–3 px no 1920×1080; o rótulo '5' do eixo y fica colado ao título) e a curva nasce logo abaixo do título sem cruzá-lo. A curva atravessa o parêntese de abertura do rótulo '(3, 0)'. O rótulo 'y' fica solto à direita, dentro da área plotável, e não há rótulo 'x'."
+      ]
+    },
+    {
+      "resolution": "1366x768",
+      "requested_time_s": 45,
+      "file": "1366x768-45s.png",
+      "effective_image_size_px": {
+        "width": 1366,
+        "height": 768
+      },
+      "canvas_rect_css_px": {
+        "x": 84,
+        "y": 111,
+        "w": 1198,
+        "h": 673.875
+      },
+      "page_scroll": {
+        "sw": 1366,
+        "cw": 1366,
+        "sh": 925,
+        "ch": 768
+      },
+      "ui_time_readout": "45,00 s",
+      "pixel_checks": {
+        "blue_curve_pixels_in_credit_band": 0,
+        "credit_text_pixels": 946,
+        "credit_x_range_canvas_px": [
+          122,
+          350
+        ]
+      },
+      "verification_result": "aprovado_com_ressalvas",
+      "observations": [
+        "Crédito 'MathLab Motion Lab' em y lógico 1020 (abaixo da área plotável, que termina em 960): presente e legível.",
+        "Sem pixels da cor da curva (#1769aa) na faixa do crédito (linhas 985–1055 do canvas): 0.",
+        "Cena final visível; curva completa, raízes (1,0) e (3,0), vértice V(2,−1), intercepto (0,3) e eixo de simetria presentes.",
+        "Sem corte ou overflow horizontal.",
+        "Viewport de 768 px corta a base do cartão: o crédito fica visível (y≈747) mas os controles ficam abaixo da dobra (scrollHeight 925); a página rola, sem overflow horizontal.",
+        "Rótulos de ticks pequenos porém legíveis.",
+        "Título 'UMA EXPRESSÃO. UMA CURVA. UMA IDEIA.' encosta no topo da área plotável (folga ≈2–3 px no 1920×1080; o rótulo '5' do eixo y fica colado ao título) e a curva nasce logo abaixo do título sem cruzá-lo. A curva atravessa o parêntese de abertura do rótulo '(3, 0)'. O rótulo 'y' fica solto à direita, dentro da área plotável, e não há rótulo 'x'."
+      ]
+    },
+    {
+      "resolution": "1024x768",
+      "requested_time_s": 44.9,
+      "file": "1024x768-44_9s.png",
+      "effective_image_size_px": {
+        "width": 1024,
+        "height": 768
+      },
+      "canvas_rect_css_px": {
+        "x": 25,
+        "y": 106,
+        "w": 974,
+        "h": 547.875
+      },
+      "page_scroll": {
+        "sw": 1024,
+        "cw": 1024,
+        "sh": 794,
+        "ch": 768
+      },
+      "ui_time_readout": "44,90 s",
+      "pixel_checks": {
+        "blue_curve_pixels_in_credit_band": 0,
+        "credit_text_pixels": 946,
+        "credit_x_range_canvas_px": [
+          122,
+          350
+        ]
+      },
+      "verification_result": "aprovado_com_ressalvas",
+      "observations": [
+        "Crédito 'MathLab Motion Lab' em y lógico 1020 (abaixo da área plotável, que termina em 960): presente e legível.",
+        "Sem pixels da cor da curva (#1769aa) na faixa do crédito (linhas 985–1055 do canvas): 0.",
+        "Cena final visível; curva completa, raízes (1,0) e (3,0), vértice V(2,−1), intercepto (0,3) e eixo de simetria presentes.",
+        "Sem corte ou overflow horizontal.",
+        "Cartão completo com controles na tela. Rótulos de ticks muito pequenos (limite de legibilidade); crédito legível.",
+        "Título 'UMA EXPRESSÃO. UMA CURVA. UMA IDEIA.' encosta no topo da área plotável (folga ≈2–3 px no 1920×1080; o rótulo '5' do eixo y fica colado ao título) e a curva nasce logo abaixo do título sem cruzá-lo. A curva atravessa o parêntese de abertura do rótulo '(3, 0)'. O rótulo 'y' fica solto à direita, dentro da área plotável, e não há rótulo 'x'."
+      ]
+    },
+    {
+      "resolution": "1024x768",
+      "requested_time_s": 45,
+      "file": "1024x768-45s.png",
+      "effective_image_size_px": {
+        "width": 1024,
+        "height": 768
+      },
+      "canvas_rect_css_px": {
+        "x": 25,
+        "y": 106,
+        "w": 974,
+        "h": 547.875
+      },
+      "page_scroll": {
+        "sw": 1024,
+        "cw": 1024,
+        "sh": 794,
+        "ch": 768
+      },
+      "ui_time_readout": "45,00 s",
+      "pixel_checks": {
+        "blue_curve_pixels_in_credit_band": 0,
+        "credit_text_pixels": 946,
+        "credit_x_range_canvas_px": [
+          122,
+          350
+        ]
+      },
+      "verification_result": "aprovado_com_ressalvas",
+      "observations": [
+        "Crédito 'MathLab Motion Lab' em y lógico 1020 (abaixo da área plotável, que termina em 960): presente e legível.",
+        "Sem pixels da cor da curva (#1769aa) na faixa do crédito (linhas 985–1055 do canvas): 0.",
+        "Cena final visível; curva completa, raízes (1,0) e (3,0), vértice V(2,−1), intercepto (0,3) e eixo de simetria presentes.",
+        "Sem corte ou overflow horizontal.",
+        "Cartão completo com controles na tela. Rótulos de ticks muito pequenos (limite de legibilidade); crédito legível.",
+        "Título 'UMA EXPRESSÃO. UMA CURVA. UMA IDEIA.' encosta no topo da área plotável (folga ≈2–3 px no 1920×1080; o rótulo '5' do eixo y fica colado ao título) e a curva nasce logo abaixo do título sem cruzá-lo. A curva atravessa o parêntese de abertura do rótulo '(3, 0)'. O rótulo 'y' fica solto à direita, dentro da área plotável, e não há rótulo 'x'."
+      ]
+    },
+    {
+      "resolution": "768x1024",
+      "requested_time_s": 44.9,
+      "file": "768x1024-44_9s.png",
+      "effective_image_size_px": {
+        "width": 768,
+        "height": 1024
+      },
+      "canvas_rect_css_px": {
+        "x": 25,
+        "y": 97,
+        "w": 718,
+        "h": 403.875
+      },
+      "page_scroll": {
+        "sw": 768,
+        "cw": 768,
+        "sh": 1024,
+        "ch": 1024
+      },
+      "ui_time_readout": "44,90 s",
+      "pixel_checks": {
+        "blue_curve_pixels_in_credit_band": 0,
+        "credit_text_pixels": 946,
+        "credit_x_range_canvas_px": [
+          122,
+          350
+        ]
+      },
+      "verification_result": "aprovado_com_ressalvas",
+      "observations": [
+        "Crédito 'MathLab Motion Lab' em y lógico 1020 (abaixo da área plotável, que termina em 960): presente e legível.",
+        "Sem pixels da cor da curva (#1769aa) na faixa do crédito (linhas 985–1055 do canvas): 0.",
+        "Cena final visível; curva completa, raízes (1,0) e (3,0), vértice V(2,−1), intercepto (0,3) e eixo de simetria presentes.",
+        "Sem corte ou overflow horizontal.",
+        "Rótulos de ticks e de pontos praticamente ilegíveis; crédito legível mas minúsculo.",
+        "Título 'UMA EXPRESSÃO. UMA CURVA. UMA IDEIA.' encosta no topo da área plotável (folga ≈2–3 px no 1920×1080; o rótulo '5' do eixo y fica colado ao título) e a curva nasce logo abaixo do título sem cruzá-lo. A curva atravessa o parêntese de abertura do rótulo '(3, 0)'. O rótulo 'y' fica solto à direita, dentro da área plotável, e não há rótulo 'x'."
+      ]
+    },
+    {
+      "resolution": "768x1024",
+      "requested_time_s": 45,
+      "file": "768x1024-45s.png",
+      "effective_image_size_px": {
+        "width": 768,
+        "height": 1024
+      },
+      "canvas_rect_css_px": {
+        "x": 25,
+        "y": 97,
+        "w": 718,
+        "h": 403.875
+      },
+      "page_scroll": {
+        "sw": 768,
+        "cw": 768,
+        "sh": 1024,
+        "ch": 1024
+      },
+      "ui_time_readout": "45,00 s",
+      "pixel_checks": {
+        "blue_curve_pixels_in_credit_band": 0,
+        "credit_text_pixels": 946,
+        "credit_x_range_canvas_px": [
+          122,
+          350
+        ]
+      },
+      "verification_result": "aprovado_com_ressalvas",
+      "observations": [
+        "Crédito 'MathLab Motion Lab' em y lógico 1020 (abaixo da área plotável, que termina em 960): presente e legível.",
+        "Sem pixels da cor da curva (#1769aa) na faixa do crédito (linhas 985–1055 do canvas): 0.",
+        "Cena final visível; curva completa, raízes (1,0) e (3,0), vértice V(2,−1), intercepto (0,3) e eixo de simetria presentes.",
+        "Sem corte ou overflow horizontal.",
+        "Rótulos de ticks e de pontos praticamente ilegíveis; crédito legível mas minúsculo.",
+        "Título 'UMA EXPRESSÃO. UMA CURVA. UMA IDEIA.' encosta no topo da área plotável (folga ≈2–3 px no 1920×1080; o rótulo '5' do eixo y fica colado ao título) e a curva nasce logo abaixo do título sem cruzá-lo. A curva atravessa o parêntese de abertura do rótulo '(3, 0)'. O rótulo 'y' fica solto à direita, dentro da área plotável, e não há rótulo 'x'."
+      ]
+    },
+    {
+      "resolution": "390x844",
+      "requested_time_s": 44.9,
+      "file": "390x844-44_9s.png",
+      "effective_image_size_px": {
+        "width": 390,
+        "height": 844
+      },
+      "canvas_rect_css_px": {
+        "x": 25,
+        "y": 116,
+        "w": 340,
+        "h": 191.25
+      },
+      "page_scroll": {
+        "sw": 390,
+        "cw": 390,
+        "sh": 844,
+        "ch": 844
+      },
+      "ui_time_readout": "44,90 s",
+      "pixel_checks": {
+        "blue_curve_pixels_in_credit_band": 0,
+        "credit_text_pixels": 946,
+        "credit_x_range_canvas_px": [
+          122,
+          350
+        ]
+      },
+      "verification_result": "reprovado_legibilidade_aprovado_posicao",
+      "observations": [
+        "Crédito 'MathLab Motion Lab' em y lógico 1020 (abaixo da área plotável, que termina em 960): presente e legível.",
+        "Sem pixels da cor da curva (#1769aa) na faixa do crédito (linhas 985–1055 do canvas): 0.",
+        "Cena final visível; curva completa, raízes (1,0) e (3,0), vértice V(2,−1), intercepto (0,3) e eixo de simetria presentes.",
+        "Sem corte ou overflow horizontal.",
+        "Canvas com 340 px de largura (escala 0,177): crédito 'MathLab Motion Lab', rótulos de ticks e rótulos de pontos ILEGÍVEIS (apenas manchas). Posição do crédito correta e sem colisão com a curva, mas a legibilidade falha.",
+        "Título 'UMA EXPRESSÃO. UMA CURVA. UMA IDEIA.' encosta no topo da área plotável (folga ≈2–3 px no 1920×1080; o rótulo '5' do eixo y fica colado ao título) e a curva nasce logo abaixo do título sem cruzá-lo. A curva atravessa o parêntese de abertura do rótulo '(3, 0)'. O rótulo 'y' fica solto à direita, dentro da área plotável, e não há rótulo 'x'."
+      ]
+    },
+    {
+      "resolution": "390x844",
+      "requested_time_s": 45,
+      "file": "390x844-45s.png",
+      "effective_image_size_px": {
+        "width": 390,
+        "height": 844
+      },
+      "canvas_rect_css_px": {
+        "x": 25,
+        "y": 116,
+        "w": 340,
+        "h": 191.25
+      },
+      "page_scroll": {
+        "sw": 390,
+        "cw": 390,
+        "sh": 844,
+        "ch": 844
+      },
+      "ui_time_readout": "45,00 s",
+      "pixel_checks": {
+        "blue_curve_pixels_in_credit_band": 0,
+        "credit_text_pixels": 946,
+        "credit_x_range_canvas_px": [
+          122,
+          350
+        ]
+      },
+      "verification_result": "reprovado_legibilidade_aprovado_posicao",
+      "observations": [
+        "Crédito 'MathLab Motion Lab' em y lógico 1020 (abaixo da área plotável, que termina em 960): presente e legível.",
+        "Sem pixels da cor da curva (#1769aa) na faixa do crédito (linhas 985–1055 do canvas): 0.",
+        "Cena final visível; curva completa, raízes (1,0) e (3,0), vértice V(2,−1), intercepto (0,3) e eixo de simetria presentes.",
+        "Sem corte ou overflow horizontal.",
+        "Canvas com 340 px de largura (escala 0,177): crédito 'MathLab Motion Lab', rótulos de ticks e rótulos de pontos ILEGÍVEIS (apenas manchas). Posição do crédito correta e sem colisão com a curva, mas a legibilidade falha.",
+        "Título 'UMA EXPRESSÃO. UMA CURVA. UMA IDEIA.' encosta no topo da área plotável (folga ≈2–3 px no 1920×1080; o rótulo '5' do eixo y fica colado ao título) e a curva nasce logo abaixo do título sem cruzá-lo. A curva atravessa o parêntese de abertura do rótulo '(3, 0)'. O rótulo 'y' fica solto à direita, dentro da área plotável, e não há rótulo 'x'."
+      ]
+    }
+  ],
+  "browser_checks_capture_run": {
+    "console": [
+      {
+        "res": "1920x1080",
+        "type": "warning",
+        "text": "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently"
+      },
+      {
+        "res": "1366x768",
+        "type": "warning",
+        "text": "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently"
+      },
+      {
+        "res": "1024x768",
+        "type": "warning",
+        "text": "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently"
+      },
+      {
+        "res": "768x1024",
+        "type": "warning",
+        "text": "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently"
+      },
+      {
+        "res": "390x844",
+        "type": "warning",
+        "text": "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently"
+      }
+    ],
+    "console_note": "Os 5 avisos 'willReadFrequently' foram causados pela sonda getImageData da própria auditoria, não pela aplicação.",
+    "pageerrors": [],
+    "requestfailed": [],
+    "http_responses": 40,
+    "http_non_success": []
+  },
+  "browser_checks_clean_run_without_probe": {
+    "console_messages": 0,
+    "pageerrors": 0,
+    "requestfailed": 0,
+    "http_responses": 40,
+    "http_statuses": [
+      200
+    ],
+    "urls_loaded": [
+      "/examples/funcao-quadratica/index.html",
+      "/examples/funcao-quadratica/model.js",
+      "/examples/funcao-quadratica/render.js",
+      "/src/animation-engine.js",
+      "/src/canvas2d.js",
+      "/src/core/geometry.js",
+      "/src/core/time.js",
+      "/src/scene-engine.js"
+    ]
+  },
+  "playback_controls_1366x768": {
+    "restart_after_click": "0,00 s",
+    "after_play_1.2s": "1,18 s",
+    "paused_at": "1,23 s",
+    "after_pause_600ms": "1,23 s",
+    "pause_stable": true,
+    "resumed_value": "1,72 s",
+    "seek_28": "28,00 s",
+    "seek_28_seek_value": "28",
+    "seek_45": "45,00 s",
+    "play_at_end_restarts": "0,28 s",
+    "restart_final": "0,00 s"
+  },
+  "playback_controls_note": "Reproduzir avançou 0→1,18 s em 1,2 s; Pausar congelou em 1,23 s (estável após 600 ms); Reiniciar voltou a 0,00 s; busca em 28 resultou em 28,00 s; Reproduzir a partir de 45 s reinicia em 0 (comportamento do controlador).",
+  "verdict": "APROVADO COM RESSALVAS",
+  "verdict_reason": "Objetivo do P2 confirmado nos pixels das 10 capturas (crédito abaixo do gráfico, sem colisão; cena final visível em 44,9 s e 45 s). Ressalvas: legibilidade falha em 390×844 e é marginal em 768×1024; título colado ao topo do gráfico; curva roça o rótulo '(3, 0)'; eixos com rótulo 'y' solto e sem 'x'.",
+  "limitations": [
+    "Chromium apenas (Linux, headless); sem outros motores nem leitor de tela.",
+    "Inspeção visual feita por Claude abrindo cada PNG; não substitui revisão humana.",
+    "Captura por viewport: em 1366×768 os controles ficam abaixo da dobra."
+  ]
+}
