@@ -1,16 +1,14 @@
-/**
- * Conversões temporais determinísticas para o MathLab Motion Lab.
- * O relógio do motor é expresso em segundos; quadros são inteiros.
- */
+import { clamp, assertPositiveFinite } from "./time.js";
 
-export function assertPositiveFinite(value, label) {
-  if (!Number.isFinite(value) || value <= 0) {
-    throw new TypeError(`${label} deve ser um número finito maior que zero.`);
+/** Resolve an exact time in seconds and its nearest display-frame index. */
+export function resolveTime(seconds, fps, duration) {
+  if (!Number.isFinite(seconds)) {
+    throw new TypeError("O instante deve ser um número finito.");
   }
-}
-
-export function clamp(value, min, max) {
-  return Math.min(max, Math.max(min, value));
+  assertPositiveFinite(fps, "fps");
+  assertPositiveFinite(duration, "duration");
+  const time = clamp(seconds, 0, duration);
+  return { frame: Math.round(time * fps), time };
 }
 
 export function secondsToFrame(seconds, fps) {
@@ -27,18 +25,4 @@ export function frameToSeconds(frame, fps) {
   }
   assertPositiveFinite(fps, "fps");
   return frame / fps;
-}
-
-export function quantizeTime(seconds, fps, duration) {
-  if (!Number.isFinite(seconds)) {
-    throw new TypeError("O instante deve ser um número finito.");
-  }
-  assertPositiveFinite(fps, "fps");
-  assertPositiveFinite(duration, "duration");
-  const bounded = clamp(seconds, 0, duration);
-  const frame = Math.min(secondsToFrame(duration, fps), secondsToFrame(bounded, fps));
-  return {
-    frame,
-    time: Math.min(duration, frameToSeconds(frame, fps))
-  };
 }
