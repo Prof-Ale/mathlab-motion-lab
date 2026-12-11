@@ -2,7 +2,7 @@
 
 **Projeto:** `Prof-Ale/mathlab-motion-lab`  
 **Branch:** `fix/final-scene-rendering-qa`  
-**Commit auditado:** `804f05851f86cc2a0010947d2342e34998ea352e`  
+**Commit de código validado:** `e3110d19ef757d0ad95b8b8e62e7fb838a265169`  
 **Data:** 2026-12-11  
 
 ## Ambiente e procedimento
@@ -71,9 +71,17 @@ As cenas `opening`, `expression`, `graph`, `roots` e `vertex` mantêm seus subt�
 
 **Resolvido.** A parábola não atravessa mais “MathLab Motion Lab”, e o crédito permanece visível abaixo da área plotável em `44,90 s` e `45,00 s` nas cinco resoluções.
 
+## Proveniência e disponibilidade das evidências
+
+A execução do Codex informou que as dez capturas foram geradas e inspecionadas localmente em `outputs/validacao-final-pr3/`. Essa pasta e o arquivo `audit-results.json` não foram incluídos nos arquivos versionados da PR, e não há artefato anexado à execução do GitHub Actions. Portanto, as imagens e o JSON não estão disponíveis para reprodução ou inspeção independente por quem consulta este repositório. O resultado visual acima deve ser entendido como registro da inspeção declarada pelo executor, não como evidência visual preservada nesta PR.
+
+A execução do GitHub Actions associada à PR concluiu o job `node-tests` com sucesso: [run 48854145875](https://github.com/Prof-Ale/mathlab-motion-lab/actions/runs/48854145875). O log confirma `npm test`, 19 testes aprovados e zero falhas. Esse workflow não produziu artefatos de captura.
+
+A revisão automatizada do Codex para o commit `e3110d19` não foi concluída por limite de uso do serviço. O apontamento P2 anterior está desatualizado em relação ao código atual, mas permanece sem resolução formal no painel de threads da PR. A revisão final por Codex, portanto, não está aprovada.
+
 ## Classificação final
 
-**APROVADO COM RESSALVAS.** Não há bloqueios técnicos ou visuais para a PR. A ressalva restante é a legibilidade reduzida dos rótulos do canvas em `390×844`.
+**APROVADO COM RESSALVAS, quanto aos testes automatizados e às correções de código.** A inspeção visual foi declarada pelo executor, mas suas capturas não estão preservadas nesta PR e não puderam ser verificadas independentemente nesta auditoria. A ressalva de legibilidade dos rótulos em `390×844` permanece. Não considerar esta classificação como autorização de merge até que as evidências visuais sejam anexadas ou a limitação seja formalmente aceita pelos responsáveis.
 
 ## Limitações
 
