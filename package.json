@@ -1,0 +1,13 @@
+{
+  "name": "mathlab-motion-lab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Motor experimental de cenas para animações educacionais do MathLab.",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
