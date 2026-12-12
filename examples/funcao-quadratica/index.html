@@ -17,8 +17,12 @@ p{color:var(--muted);margin:0 0 18px}
 .stage:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 /* O tamanho do canvas é definido pelo script (largura e altura em px CSS); o aspect-ratio é só o valor inicial. */
 canvas{display:block;margin:0 auto;max-width:100%;aspect-ratio:16/9;height:auto}
-.graph-description{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:normal;border:0}
-.graph-description:focus{position:static;width:auto;height:auto;margin:12px;padding:12px;clip:auto;overflow:visible;background:white;border:1px solid var(--line);border-radius:8px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.graph-details{margin:0 14px 14px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.graph-details summary{cursor:pointer;color:var(--ink);font-weight:600;min-height:44px;display:flex;align-items:center}
+.graph-details:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+.graph-details table{border-collapse:collapse;margin-top:8px}
+.graph-details th,.graph-details td{padding:5px 12px;border:1px solid var(--line);text-align:center}
 .controls{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:14px}
 .controls button{min-height:44px;border:1px solid var(--line);border-radius:8px;background:white;padding:9px 15px;font:inherit;color:var(--ink);cursor:pointer}
 .controls button:focus-visible,input:focus-visible{outline:3px solid #1769aa;outline-offset:3px}
@@ -49,9 +53,11 @@ output{font-variant-numeric:tabular-nums;min-width:68px;text-align:right}
 </head>
 <body><main>
 <h1>Função quadrática</h1><p>Da expressão algébrica aos pontos que definem a parábola.</p>
-<section class="stage" tabindex="0" aria-label="Área do gráfico da função quadrática.">
-<canvas id="film" role="img" aria-describedby="graph-description" aria-label="Animação do gráfico da função quadrática. A descrição textual completa está disponível logo após o gráfico."></canvas>
-<div id="graph-description" class="graph-description" tabindex="0"><h2>Descrição do gráfico da função quadrática</h2><p>A função representada é f(x) = x² − 4x + 3. A parábola tem concavidade voltada para cima.</p><ul><li>Primeira raiz: (1, 0), indicada por um círculo.</li><li>Segunda raiz: (3, 0), indicada por um losango.</li><li>Vértice: V = (2, −1), ponto de mínimo.</li><li>Intercepto no eixo vertical: (0, 3).</li><li>Eixo de simetria: x = 2.</li></ul><p>Tabela de valores:</p><table><caption>Valores da função quadrática</caption><thead><tr><th scope="col">x</th><th scope="col">f(x)</th></tr></thead><tbody><tr><td>−1</td><td>8</td></tr><tr><td>0</td><td>3</td></tr><tr><td>1</td><td>0</td></tr><tr><td>2</td><td>−1</td></tr><tr><td>3</td><td>0</td></tr><tr><td>4</td><td>3</td></tr><tr><td>5</td><td>8</td></tr></tbody></table></div>
+<section class="stage" role="region" aria-labelledby="graph-region-title">
+<h2 id="graph-region-title" class="sr-only">Animação da função quadrática</h2>
+<p id="graph-summary" class="sr-only">Gráfico final de f de x igual a x ao quadrado menos quatro x mais três. A parábola tem concavidade para cima, raízes em um e três, vértice em dois menos um, intercepto vertical em zero três e eixo de simetria x igual a dois. Uma descrição detalhada e uma tabela de valores estão disponíveis no controle Descrição textual do gráfico.</p>
+<canvas id="film" role="img" aria-label="Animação visual da parábola da função quadrática." aria-describedby="graph-summary" aria-details="graph-details"></canvas>
+<details id="graph-details" class="graph-details"><summary>Descrição textual do gráfico</summary><div><p>A função representada é f(x) = x² − 4x + 3. A parábola tem concavidade voltada para cima.</p><ul><li>Primeira raiz: (1, 0), indicada por um círculo.</li><li>Segunda raiz: (3, 0), indicada por um losango.</li><li>Vértice: V = (2, −1), ponto de mínimo.</li><li>Intercepto no eixo vertical: (0, 3).</li><li>Eixo de simetria: x = 2.</li></ul><p>Tabela de valores:</p><table><caption>Valores da função quadrática</caption><thead><tr><th scope="col">x</th><th scope="col">f(x)</th></tr></thead><tbody><tr><td>−1</td><td>8</td></tr><tr><td>0</td><td>3</td></tr><tr><td>1</td><td>0</td></tr><tr><td>2</td><td>−1</td></tr><tr><td>3</td><td>0</td></tr><tr><td>4</td><td>3</td></tr><tr><td>5</td><td>8</td></tr></tbody></table></div></details>
 <div class="controls">
 <button id="play" type="button">Reproduzir</button><button id="pause" type="button">Pausar</button><button id="restart" type="button">Reiniciar</button>
 <div class="timeline"><label for="seek">Linha do tempo</label><input id="seek" type="range" min="0" max="45" step="0.01" value="0"><output id="time" for="seek">0,00 s</output></div>
