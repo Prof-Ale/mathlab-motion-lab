@@ -1,0 +1,436 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://prof-ale.github.io/mathlab-motion-lab/schemas/animation-project-0.1.0.schema.json",
+  "title": "MathLab Motion Lab Animation Project",
+  "description": "Contrato de intercâmbio inicial para projetos de animação educacional.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contractVersion",
+    "projectId",
+    "metadata",
+    "learning",
+    "content",
+    "film",
+    "scenes",
+    "assets",
+    "accessibility",
+    "validation"
+  ],
+  "properties": {
+    "contractVersion": {
+      "const": "0.1.0"
+    },
+    "projectId": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+    },
+    "metadata": {
+      "$ref": "#/$defs/metadata"
+    },
+    "learning": {
+      "$ref": "#/$defs/learning"
+    },
+    "content": {
+      "$ref": "#/$defs/content"
+    },
+    "film": {
+      "$ref": "#/$defs/film"
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/scene"
+      }
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/asset"
+      }
+    },
+    "accessibility": {
+      "$ref": "#/$defs/accessibility"
+    },
+    "validation": {
+      "$ref": "#/$defs/validation"
+    }
+  },
+  "$defs": {
+    "nonEmpty": {
+      "type": "string",
+      "minLength": 1
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "language",
+        "author",
+        "projectVersion",
+        "description"
+      ],
+      "properties": {
+        "title": {
+          "$ref": "#/$defs/nonEmpty"
+        },
+        "language": {
+          "const": "pt-BR"
+        },
+        "author": {
+          "$ref": "#/$defs/nonEmpty"
+        },
+        "projectVersion": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "description": {
+          "$ref": "#/$defs/nonEmpty"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "learning": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "stage",
+        "audience",
+        "objective",
+        "priorKnowledge"
+      ],
+      "properties": {
+        "stage": {
+          "$ref": "#/$defs/nonEmpty"
+        },
+        "audience": {
+          "$ref": "#/$defs/nonEmpty"
+        },
+        "objective": {
+          "$ref": "#/$defs/nonEmpty"
+        },
+        "priorKnowledge": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/nonEmpty"
+          }
+        }
+      }
+    },
+    "content": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "domain",
+        "concepts",
+        "sources"
+      ],
+      "properties": {
+        "domain": {
+          "$ref": "#/$defs/nonEmpty"
+        },
+        "concepts": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/nonEmpty"
+          }
+        },
+        "definitions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "term",
+              "meaning"
+            ],
+            "properties": {
+              "term": {
+                "$ref": "#/$defs/nonEmpty"
+              },
+              "meaning": {
+                "$ref": "#/$defs/nonEmpty"
+              }
+            }
+          }
+        },
+        "formulas": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "expression",
+              "meaning"
+            ],
+            "properties": {
+              "expression": {
+                "$ref": "#/$defs/nonEmpty"
+              },
+              "meaning": {
+                "$ref": "#/$defs/nonEmpty"
+              }
+            }
+          }
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "title",
+              "uri"
+            ],
+            "properties": {
+              "title": {
+                "$ref": "#/$defs/nonEmpty"
+              },
+              "uri": {
+                "type": "string",
+                "format": "uri"
+              },
+              "accessedAt": {
+                "type": "string",
+                "format": "date"
+              }
+            }
+          }
+        }
+      }
+    },
+    "film": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "width",
+        "height",
+        "fps",
+        "duration"
+      ],
+      "properties": {
+        "width": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 7680
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4320
+        },
+        "fps": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 120
+        },
+        "duration": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "scene": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "start",
+        "end",
+        "pedagogicalPurpose",
+        "content",
+        "visual",
+        "textEquivalent"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/nonEmpty"
+        },
+        "start": {
+          "type": "number",
+          "minimum": 0
+        },
+        "end": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "pedagogicalPurpose": {
+          "$ref": "#/$defs/nonEmpty"
+        },
+        "content": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/nonEmpty"
+          }
+        },
+        "visual": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "description"
+          ],
+          "properties": {
+            "description": {
+              "$ref": "#/$defs/nonEmpty"
+            },
+            "motion": {
+              "type": "string"
+            },
+            "emphasis": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/nonEmpty"
+              }
+            }
+          }
+        },
+        "textEquivalent": {
+          "$ref": "#/$defs/nonEmpty"
+        },
+        "data": {
+          "type": "object"
+        }
+      }
+    },
+    "asset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "uri",
+        "license",
+        "description"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/nonEmpty"
+        },
+        "kind": {
+          "enum": [
+            "image",
+            "audio",
+            "video",
+            "font",
+            "data",
+            "other"
+          ]
+        },
+        "uri": {
+          "type": "string",
+          "format": "uri-reference"
+        },
+        "license": {
+          "$ref": "#/$defs/nonEmpty"
+        },
+        "description": {
+          "$ref": "#/$defs/nonEmpty"
+        },
+        "source": {
+          "type": "string"
+        }
+      }
+    },
+    "accessibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "essentialInformationHasTextEquivalent",
+        "colorNotSoleCarrier",
+        "audioNotRequired",
+        "keyboardReviewRequired"
+      ],
+      "properties": {
+        "essentialInformationHasTextEquivalent": {
+          "const": true
+        },
+        "colorNotSoleCarrier": {
+          "const": true
+        },
+        "audioNotRequired": {
+          "const": true
+        },
+        "keyboardReviewRequired": {
+          "type": "boolean"
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/nonEmpty"
+          }
+        }
+      }
+    },
+    "validation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "checks",
+        "limitations"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "draft",
+            "validating",
+            "approved",
+            "rejected",
+            "needs-review"
+          ]
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "status",
+              "evidence"
+            ],
+            "properties": {
+              "name": {
+                "$ref": "#/$defs/nonEmpty"
+              },
+              "status": {
+                "enum": [
+                  "passed",
+                  "failed",
+                  "not-run",
+                  "not-applicable"
+                ]
+              },
+              "evidence": {
+                "type": "string"
+              },
+              "tool": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/nonEmpty"
+          }
+        },
+        "reviewedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "reviewer": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
