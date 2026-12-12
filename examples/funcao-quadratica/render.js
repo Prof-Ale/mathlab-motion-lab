@@ -1,38 +1,60 @@
-import {createViewport,sampleFunction} from "../../src/core/geometry.js";
-import {drawAxes,drawGrid,drawPolyline,drawPoint,drawText} from "../../src/canvas2d.js";
-import {quadratic} from "./model.js";
-const viewport=createViewport({width:1920,height:1080,xMin:-1,xMax:5,yMin:-2,yMax:5,padding:120});
-const curve=sampleFunction(x=>quadratic.evaluate(x),-1,5,361).map(p=>viewport.toScreen(p.x,p.y));
-const root1=viewport.toScreen(1,0),root3=viewport.toScreen(3,0),vertex=viewport.toScreen(2,-1),intercept=viewport.toScreen(0,3);
-export function renderQuadraticScene(ctx,scene,filmState){
- const {id,progress,data}=scene;
- drawText(ctx,data.title,120,100,{size:42,color:"#172b4d"});
- // Keep the closing credit below the plot so the parabola cannot cross it.
- const subtitleY=id==="closing"?1020:158;
- drawText(ctx,data.subtitle,120,subtitleY,{size:24,weight:400,color:"#536273"});
+import {drawAxes,drawGrid,drawPoint,drawPolyline,drawText} from "../../src/canvas2d.js";
+import {createMeasure} from "../../src/core/labels.js";
+import {scenes} from "./model.js";
+import {FILM_WIDTH,createQuadraticLayout} from "./layout.js";
+
+const INK="#172b4d",MUTED="#536273",LABEL="#263548",BLUE="#1769aa",AMBER="#d18a24",GREEN="#21865b",RED="#c44d36";
+const COLORS={root1:RED,root3:RED,vertex:AMBER,intercept:GREEN};
+
+// Layout padrão: o quadro de filme 1920×1080, usado quando quem chama não fornece um layout.
+let filmCache=null;
+function filmLayout(ctx){
+ if(!filmCache||filmCache.ctx!==ctx)filmCache={ctx,layout:createQuadraticLayout({width:FILM_WIDTH,height:1080,scenes,measure:createMeasure(ctx)})};
+ return filmCache.layout;
+}
+
+/**
+ * Desenha a cena ativa. `layout` (createQuadraticLayout) define tamanhos, margens e posição dos rótulos;
+ * a matemática (curva, pontos, eixo de simetria) vem do viewport do layout e não depende dele para mudar.
+ */
+export function renderQuadraticScene(ctx,scene,filmState,layout=filmLayout(ctx)){
+ const {id,progress}=scene,L=layout,ts=L.type,v=L.viewport,text=L.text[id],h=L.header;
+ text.title.forEach((line,i)=>drawText(ctx,line,h.titleX,h.titleTop+(i+0.5)*h.titleLH,{size:ts.title,weight:700,color:INK}));
+ // O crédito fica abaixo da área plotável para que a parábola nunca o cruze.
+ if(id==="closing")drawText(ctx,text.credit,L.credit.x,L.credit.y,{size:ts.credit,weight:400,color:MUTED});
+ else text.subtitle.forEach((line,i)=>drawText(ctx,line,h.titleX,h.subTop+(i+0.5)*h.subLH,{size:ts.subtitle,weight:400,color:MUTED}));
  if(id==="opening")return;
- drawText(ctx,"y",1780,485,{size:22});
- drawGrid(ctx,viewport);
- drawAxes(ctx,viewport);
+ drawGrid(ctx,v,{lineWidth:ts.grid});
+ drawAxes(ctx,v,{lineWidth:ts.axis,labels:false});
+ for(const n of [L.xName,L.yName])drawText(ctx,n.text,n.x,n.y,{size:ts.axisName,style:"italic",align:n.align,baseline:n.baseline,color:LABEL});
+ for(const t of [...L.xTicks,...L.yTicks])drawText(ctx,t.text,t.x,t.y,{size:ts.tick,align:t.align,baseline:t.baseline,color:LABEL});
  if(id==="expression"){
-  drawText(ctx,"a = 1  |  b = −4  |  c = 3",120,970,{size:25,color:"#1769aa"});
+  drawText(ctx,"a = 1  |  b = −4  |  c = 3",L.credit.x,L.credit.y,{size:ts.subtitle,color:BLUE});
   return;
  }
  ctx.save();
  ctx.beginPath();
- ctx.rect(viewport.padding,viewport.padding,viewport.plotWidth,viewport.plotHeight);
+ ctx.rect(L.plot.left,L.plot.top,L.plot.width,L.plot.height);
  ctx.clip();
- drawPolyline(ctx,curve,{color:"#1769aa",width:7,progress:id==="graph"?progress:1});
+ drawPolyline(ctx,L.curve,{color:BLUE,width:ts.curve,progress:id==="graph"?progress:1});
  ctx.restore();
- if(id==="roots"||id==="vertex"||id==="closing"){
-  drawPoint(ctx,root1,{label:"(1, 0)"});
-  drawPoint(ctx,root3,{label:"(3, 0)"});
- }
- if(id==="vertex"||id==="closing")drawPoint(ctx,vertex,{color:"#d18a24",radius:9,label:"V (2, −1)"});
- if(id==="closing")drawPoint(ctx,intercept,{color:"#21865b",label:"(0, 3)"});
+ const dot=(key,color)=>drawPoint(ctx,L.points[key],{color,radius:L.dotRadius[key]});
+ // Coordenadas: ao lado do ponto (modo inline) ou na legenda abaixo do gráfico (modo legend).
+ const label=key=>{
+  if(L.labelMode==="legend"){
+   const item=L.legend.find(i=>i.key===key);
+   drawPoint(ctx,{x:item.swatchX,y:item.swatchY},{color:COLORS[key],radius:ts.dot});
+   drawText(ctx,item.text,item.textX,item.textY,{size:ts.point,color:LABEL});
+   return;
+  }
+  const l=L.pointLabels[key];drawText(ctx,l.text,l.x,l.y,{size:ts.point,align:l.align,baseline:l.baseline,color:LABEL});
+ };
+ if(id==="roots"||id==="vertex"||id==="closing"){dot("root1",RED);label("root1");dot("root3",RED);label("root3");}
+ if(id==="vertex"||id==="closing"){dot("vertex",AMBER);label("vertex");}
+ if(id==="closing"){dot("intercept",GREEN);label("intercept");}
  if(filmState.time>=32){
-  const top=viewport.toScreen(2,viewport.yMax),bottom=viewport.toScreen(2,viewport.yMin);
-  ctx.save();ctx.setLineDash([10,10]);ctx.strokeStyle="#d18a24";ctx.lineWidth=3;
-  ctx.beginPath();ctx.moveTo(top.x,top.y);ctx.lineTo(bottom.x,bottom.y);ctx.stroke();ctx.restore();
+  ctx.save();ctx.setLineDash([ts.dash,ts.dash]);ctx.strokeStyle=AMBER;ctx.lineWidth=ts.dashWidth;
+  for(const [y0,y1] of L.symmetry.segments){ctx.beginPath();ctx.moveTo(L.symmetry.x,y0);ctx.lineTo(L.symmetry.x,y1);ctx.stroke();}
+  ctx.restore();
  }
 }
