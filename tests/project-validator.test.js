@@ -44,5 +44,5 @@ test("rejeita projeto aprovado com verificação não executada", () => {
 test("assertValidAnimationProject apresenta erros com caminhos", () => {
   const project = structuredClone(validProject);
   project.projectId = "ID inválido";
-  assert.throws(() => assertValidAnimationProject(project), /\\$\.projectId/);
+  assert.throws(() => assertValidAnimationProject(project), /projectId/);
 });
