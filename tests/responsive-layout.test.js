@@ -1,3 +1,4 @@
+import {readFileSync} from "node:fs";
 import test from "node:test";import assert from "node:assert/strict";
 import {createViewport} from "../src/core/geometry.js";
 import {chooseCandidate,countCollisions,rectsOverlap,segmentIntersectsRect,textRect,wrapText} from "../src/core/labels.js";
@@ -160,4 +161,15 @@ test("fitQuadraticLayout mantém largura geométrica segura com DevTools acoplad
  assert.ok(L.plot.height>0);
  assert.ok(L.plot.left>=0);
  assert.ok(L.plot.right<=L.width);
+});
+
+
+test("descrição do gráfico é exposta por estrutura HTML nativa e relações ARIA",()=>{
+ const html=readFileSync(new URL("../examples/funcao-quadratica/index.html",import.meta.url),"utf8");
+ assert.match(html,/id="film"[^>]*aria-describedby="graph-summary"[^>]*aria-details="graph-details"/);
+ assert.match(html,/<details id="graph-details"[^>]*>/);
+ assert.match(html,/<summary>Descrição textual do gráfico<\/summary>/);
+ assert.match(html,/<table><caption>Valores da função quadrática<\/caption>/);
+ assert.match(html,/<th scope="col">x<\/th><th scope="col">f\(x\)<\/th>/);
+ for(const phrase of ["Primeira raiz: (1, 0)","Segunda raiz: (3, 0)","Vértice: V = (2, −1)","Intercepto no eixo vertical: (0, 3)","Eixo de simetria: x = 2"])assert.ok(html.includes(phrase),`descrição ausente: ${phrase}`);
 });
