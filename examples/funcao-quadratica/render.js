@@ -38,12 +38,12 @@ export function renderQuadraticScene(ctx,scene,filmState,layout=filmLayout(ctx))
  ctx.clip();
  drawPolyline(ctx,L.curve,{color:BLUE,width:ts.curve,progress:id==="graph"?progress:1});
  ctx.restore();
- const dot=(key,color)=>drawPoint(ctx,L.points[key],{color,radius:L.dotRadius[key]});
+ const dot=(key,color)=>drawPoint(ctx,L.points[key],{color,radius:L.dotRadius[key],shape:key==="root3"?"diamond":"circle"});
  // Coordenadas: ao lado do ponto (modo inline) ou na legenda abaixo do gráfico (modo legend).
  const label=key=>{
   if(L.labelMode==="legend"){
    const item=L.legend.find(i=>i.key===key);
-   drawPoint(ctx,{x:item.swatchX,y:item.swatchY},{color:COLORS[key],radius:ts.dot});
+   drawPoint(ctx,{x:item.swatchX,y:item.swatchY},{color:COLORS[key],radius:ts.dot,shape:key==="root3"?"diamond":"circle"});
    drawText(ctx,item.text,item.textX,item.textY,{size:ts.point,color:LABEL});
    return;
   }
