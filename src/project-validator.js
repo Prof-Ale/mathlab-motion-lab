@@ -26,7 +26,7 @@ export function validateAnimationProject(project) {
   if (object(metadata, "$.metadata")) {
     for (const key of ["title", "author", "description"]) string(metadata[key], `$.metadata.${key}`);
     if (metadata.language !== "pt-BR") add("$.metadata.language", "deve ser pt-BR.");
-    if (typeof metadata.projectVersion !== "string" || !/^\\d+\\.\\d+\\.\\d+$/.test(metadata.projectVersion)) add("$.metadata.projectVersion", "deve seguir MAJOR.MINOR.PATCH.");
+    if (typeof metadata.projectVersion !== "string" || !/^\d+\.\d+\.\d+$/.test(metadata.projectVersion)) add("$.metadata.projectVersion", "deve seguir MAJOR.MINOR.PATCH.");
   }
 
   const learning = project.learning;
@@ -108,8 +108,8 @@ export function validateAnimationProject(project) {
 export function assertValidAnimationProject(project) {
   const result = validateAnimationProject(project);
   if (!result.valid) {
-    const detail = result.errors.map(e => `${e.path}: ${e.message}`).join("\\n");
-    throw new TypeError(`Projeto MathLab Motion Lab inválido:\\n${detail}`);
+    const detail = result.errors.map(e => `${e.path}: ${e.message}`).join("\n");
+    throw new TypeError(`Projeto MathLab Motion Lab inválido:\n${detail}`);
   }
   return project;
 }
