@@ -6,7 +6,7 @@ Definir o ponto de consumo dos projetos aprovados pelo MathLab Motion Lab no rep
 
 ## Estado
 
-Esta pasta documenta a integração planejada. Ainda não existe aqui um importador funcional, nem foi alterado o repositório MathLab Aulas Visuais.
+O contrato 0.1.0 está formalizado em schemas/animation-project-0.1.0.schema.json e possui validador em src/project-validator.js. Esta pasta documenta a integração planejada. Ainda não existe aqui um importador funcional, nem foi alterado o repositório MathLab Aulas Visuais.
 
 ## Responsabilidades do consumidor
 
