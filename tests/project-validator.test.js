@@ -4,11 +4,19 @@ import { readFile } from "node:fs/promises";
 import { validateAnimationProject, assertValidAnimationProject } from "../src/project-validator.js";
 
 const validProject = JSON.parse(await readFile(new URL("../examples/contract/valid-project.json", import.meta.url), "utf8"));
+const quadraticPilot = JSON.parse(await readFile(new URL("../examples/contract/funcao-quadratica-project.json", import.meta.url), "utf8"));
 
 test("aceita projeto válido conforme contrato 0.1.0", () => {
   const result = validateAnimationProject(validProject);
   assert.deepEqual(result, { valid: true, errors: [] });
   assert.equal(assertValidAnimationProject(validProject), validProject);
+});
+
+test("aceita o piloto de função quadrática no contrato 0.1.0", () => {
+  const result = validateAnimationProject(quadraticPilot);
+  assert.deepEqual(result, { valid: true, errors: [] });
+  assert.equal(quadraticPilot.scenes.length, 6);
+  assert.equal(quadraticPilot.film.duration, 45);
 });
 
 test("rejeita versão de contrato incompatível", () => {
