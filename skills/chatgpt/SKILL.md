@@ -13,7 +13,7 @@ Antes de produzir um projeto, consulte as versões vigentes de:
 - docs/plano-validacao.md
 - docs/arquitetura.md
 
-Considere o contrato-projeto.md como proposta conceitual até que exista JSON Schema formal e testes de conformidade. Não afirme que um importador ou validador automático existe sem evidência no repositório.
+Use `schemas/animation-project-0.1.0.schema.json` como schema normativo e `src/project-validator.js` para as regras estruturais e temporais implementadas. Consulte `examples/contract/funcao-quadratica-project.json` como piloto. Não afirme que o importador do MathLab Aulas Visuais existe: ele ainda não foi implementado.
 
 ## Competências obrigatórias
 
