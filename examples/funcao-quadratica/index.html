@@ -14,7 +14,7 @@ h1{font-size:clamp(1.4rem,3vw,2.2rem);margin:0 0 6px}
 p{color:var(--muted);margin:0 0 18px}
 .stage{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 8px 30px #172b4d12}
 /* O tamanho do canvas é definido pelo script (largura e altura em px CSS); o aspect-ratio é só o valor inicial. */
-canvas{display:block;margin:0 auto;max-width:100%;aspect-ratio:16/9;height:auto}
+canvas{display:block;margin:0 auto;max-width:100%;aspect-ratio:16/9;height:auto}\n.graph-description{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:normal;border:0}\n.graph-description:focus{position:static;width:auto;height:auto;margin:12px;padding:12px;clip:auto;overflow:visible;background:white;border:1px solid var(--line);border-radius:8px}
 .controls{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:14px}
 .controls button{min-height:44px;border:1px solid var(--line);border-radius:8px;background:white;padding:9px 15px;font:inherit;color:var(--ink);cursor:pointer}
 .controls button:focus-visible,input:focus-visible{outline:3px solid #1769aa;outline-offset:3px}
@@ -43,7 +43,7 @@ output{font-variant-numeric:tabular-nums;min-width:68px;text-align:right}
 <body><main>
 <h1>Função quadrática</h1><p>Da expressão algébrica aos pontos que definem a parábola.</p>
 <section class="stage" aria-label="Animação da função quadrática">
-<canvas id="film" role="img" aria-label="Gráfico cartesiano da parábola f de x igual a x ao quadrado menos quatro x mais três. As raízes são um e três, o vértice é dois menos um e o intercepto vertical é zero três."></canvas>
+<canvas id="film" role="img" aria-describedby="graph-description" aria-label="Animação do gráfico da função quadrática. A descrição textual completa está disponível logo após o gráfico."></canvas>\n<div id="graph-description" class="graph-description" tabindex="0"><h2>Descrição do gráfico da função quadrática</h2><p>A função representada é f(x) = x² − 4x + 3. A parábola tem concavidade voltada para cima.</p><ul><li>Primeira raiz: (1, 0), indicada por um círculo.</li><li>Segunda raiz: (3, 0), indicada por um losango.</li><li>Vértice: V = (2, −1), ponto de mínimo.</li><li>Intercepto no eixo vertical: (0, 3).</li><li>Eixo de simetria: x = 2.</li></ul><p>Tabela de valores:</p><table><caption>Valores da função quadrática</caption><thead><tr><th scope="col">x</th><th scope="col">f(x)</th></tr></thead><tbody><tr><td>−1</td><td>8</td></tr><tr><td>0</td><td>3</td></tr><tr><td>1</td><td>0</td></tr><tr><td>2</td><td>−1</td></tr><tr><td>3</td><td>0</td></tr><tr><td>4</td><td>3</td></tr><tr><td>5</td><td>8</td></tr></tbody></table></div>
 <div class="controls">
 <button id="play" type="button">Reproduzir</button><button id="pause" type="button">Pausar</button><button id="restart" type="button">Reiniciar</button>
 <div class="timeline"><label for="seek">Linha do tempo</label><input id="seek" type="range" min="0" max="45" step="0.01" value="0"><output id="time" for="seek">0,00 s</output></div>
@@ -64,12 +64,12 @@ const pixelRatio=()=>Math.min(3,window.devicePixelRatio||1);
 // Escolhe o maior layout que cabe na largura do palco e na altura restante da janela (controles visíveis).
 function fit(){
  const used=document.body.offsetHeight-canvas.offsetHeight;
- layout=fitQuadraticLayout({maxWidth:stage.clientWidth,maxHeight:window.innerHeight-used,scenes,measure});
+ layout=fitQuadraticLayout({maxWidth:window.matchMedia("(max-width: 600px)").matches?Math.max(stage.clientWidth,560):stage.clientWidth,maxHeight:window.innerHeight-used,scenes,measure});
  canvas.style.width=`${layout.width}px`;canvas.style.height=`${layout.height}px`;
  animation.resize(layout.width,layout.height,pixelRatio());
  animation.renderAt(playback.currentTime);
 }
-layout=fitQuadraticLayout({maxWidth:stage.clientWidth,scenes,measure});
+layout=fitQuadraticLayout({maxWidth:window.matchMedia("(max-width: 600px)").matches?Math.max(stage.clientWidth,560):stage.clientWidth,scenes,measure});
 const animation=createAnimationEngine({canvas,sceneEngine,logicalWidth:layout.width,logicalHeight:layout.height,pixelRatio:pixelRatio(),renderScene:(ctx,scene,state)=>renderQuadraticScene(ctx,scene,state,layout)});
 const playback=createPlaybackController({renderAt(t){animation.renderAt(t);seek.value=String(t);time.value=`${t.toFixed(2).replace(".",",")} s`;},duration});
 document.querySelector("#play").addEventListener("click",()=>playback.play());
