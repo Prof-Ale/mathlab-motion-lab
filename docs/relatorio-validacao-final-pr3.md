@@ -137,3 +137,47 @@ O texto acima afirma "Eixos e rótulos sem sobreposição crítica — Aprovado"
 ### Limitações
 
 Apenas Chromium; sem outros motores, leitor de tela ou exportação de vídeo. A inspeção visual foi feita por Claude abrindo cada PNG e ampliando trechos; não substitui revisão humana. A revisão automatizada do Codex continua não concluída.
+
+---
+
+## Adendo v2: correção visual e responsividade (commit validado `2bfbe677d38dc8d48ffb81e03186c3f523abcda9`)
+
+**Alteração na lógica matemática: nenhuma. Apenas apresentação visual.** `examples/funcao-quadratica/model.js` (função, cenas e tempos) e `src/scene-engine.js` estão idênticos ao commit anterior (`git diff` vazio). Mudanças estruturais no canvas e sua justificativa: `docs/decisoes-tecnicas-v0.2.2-layout-responsivo.md`.
+
+Evidências em `outputs/validacao-visual-pr3-v2/` (as evidências anteriores em `outputs/validacao-final-pr3/` foram mantidas sem alteração): dez capturas, `audit-results.json`, `npm-test-output.txt`. Reprodução: `python3 tests/visual-audit/capture-pr3.py outputs/validacao-visual-pr3-v2`.
+
+### Testes automatizados
+
+31 de 31 passaram (19 anteriores sem alteração e 12 novos: razão de escala 7:3, posição dos pontos notáveis, pisos tipográficos, ausência de colisão de rótulos, crédito fora da curva, controle de altura). Os novos testes foram submetidos a mutação (rótulo `(3, 0)` na posição antiga, razão de escala alterada, fonte proporcional ao canvas) e falharam como esperado. Saída bruta em `npm-test-output.txt`.
+
+### Problemas do relatório anterior
+
+| Item | Resultado |
+|---|---|
+| 390×844 sem legibilidade | Corrigido com ressalvas (P2, P4): textos de 13 a 22 px reais; coordenadas em legenda abaixo do gráfico. |
+| 768×1024 rótulos pequenos | Corrigido. |
+| 1024×768 hierarquia | Corrigido. |
+| 1366×768 controles abaixo da dobra | Corrigido: controles e nota visíveis sem rolagem. Custo: canvas de 925 px (P5). |
+| Título colado ao gráfico | Corrigido: folga de 68 a 83 px. |
+| `(3, 0)` cruzado pela curva | Corrigido: rótulo acima e à esquerda da raiz; 0 pixels da curva em qualquer retângulo de texto nas dez capturas. |
+| Rótulos `x` e `y` | Corrigido: `y` no topo do eixo vertical, `x` na ponta do eixo horizontal. |
+| Crédito | Mantido abaixo da área plotável, com folga de 19 a 49 px, legível em todas. |
+
+### Verificações
+
+- Dez capturas (5 resoluções × 44,9 s e 45 s): verificação automática de pixels aprovada nas dez (nenhuma cor da curva dentro de texto, texto desenhado em todos os rótulos, 21 amostras de `f(x)` sobre a curva, 4 pontos e eixo de simetria no lugar). Inspeção visual individual das dez feita por Claude, com os vereditos em `audit-results.json`.
+- Controles em cada resolução: reproduzir, pausar, retomar (continua do instante pausado), reiniciar, buscar (inclusive durante a reprodução, que pausa), reprodução até o final (para em 45,00 s) e reproduzir no final (recomeça). Todos aprovados.
+- Console: 0 mensagens e 0 erros de página. Requisições: 0 falhas, 10 respostas por resolução, todas 200.
+- Redimensionamento sem recarregar (1366 → 1024 → 390 → 768 → 1366): sem erros, layout refeito e controles visíveis.
+
+### Pendências (sem aprovação integral)
+
+- **P1 (decisão de autoria):** a razão de escala x:y de 7:3, herdada do desenho original, torna a parábola mais larga do que seria com eixos de mesma escala. Foi preservada de propósito.
+- **P2:** em telas estreitas a área plotável tem cerca de 300×150 px.
+- **P3:** só Chromium; sem leitor de tela.
+- **P4:** no mobile as coordenadas ficam em legenda, e as duas raízes têm a mesma cor, então a associação ao ponto é pelo valor.
+- **P5:** em 1366×768 o canvas ficou menor que antes.
+
+### Classificação
+
+**APROVADO COM RESSALVAS.** Os critérios 2 a 6 estão atendidos. Os critérios 1 e 7 (legibilidade, mobile) estão atendidos com as ressalvas P1, P2 e P4. Este adendo não autoriza merge.

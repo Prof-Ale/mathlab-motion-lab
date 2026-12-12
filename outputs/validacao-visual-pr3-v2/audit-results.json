@@ -1,0 +1,838 @@
+{
+  "schema": "2",
+  "repository": "Prof-Ale/mathlab-motion-lab",
+  "branch": "fix/final-scene-rendering-qa",
+  "pull_request": 3,
+  "head_commit_validated": "2bfbe677d38dc8d48ffb81e03186c3f523abcda9",
+  "code_tree_clean_during_validation": true,
+  "environment": {
+    "chromium": "158.0.8127.107",
+    "node": "v22.23.5",
+    "url": "http://127.0.0.1:8765/examples/funcao-quadratica/index.html",
+    "device_scale_factor": 1,
+    "screenshot": "viewport (full_page=False); instante definido pelo controle #seek"
+  },
+  "automatic_checks_all_pass": true,
+  "captures": [
+    {
+      "image_size": [
+        1920,
+        1080
+      ],
+      "labels_checked": 21,
+      "failures": [],
+      "curve_samples": 21,
+      "curve_samples_off_curve": 0,
+      "symmetry_axis_pixels": 336,
+      "gap_title_to_plot_css_px": 78.4,
+      "credit_clearance_below_plot_css_px": 21.8,
+      "pass": true,
+      "resolution": "1920x1080",
+      "requested_time_s": 44.9,
+      "file": "1920x1080-44_9s.png",
+      "ui_time_readout": "44,90 s",
+      "canvas_rect_css_px": {
+        "x": 353.5,
+        "y": 111,
+        "w": 1198,
+        "h": 740.12
+      },
+      "label_mode": "inline",
+      "layout_diagnostics": [],
+      "type_sizes_css_px": {
+        "title": 32.74,
+        "subtitle": 20.3,
+        "tick": 16.76,
+        "point": 18.3,
+        "axisName": 21.83,
+        "credit": 19.83,
+        "curve": 5.38
+      },
+      "horizontal_overflow": false,
+      "controls_visible_without_scroll": true,
+      "note_visible_without_scroll": true,
+      "page_scroll_height": 1080,
+      "plot_css_px": {
+        "w": 1048,
+        "h": 524.0
+      },
+      "manual_inspection": {
+        "inspected_individually": true,
+        "verdict": "aprovada",
+        "notes": "Legível. Título com folga acima do gráfico; y no topo do eixo vertical e x na ponta do eixo horizontal; (3, 0) à esquerda e acima da raiz, sem cruzar a curva; crédito abaixo da área plotável; curva, raízes, vértice, intercepto e eixo de simetria nas posições corretas. Observação estética: o espaço reservado ao subtítulo (usado nas outras cenas) deixa uma faixa vazia entre título e gráfico na cena final."
+      }
+    },
+    {
+      "image_size": [
+        1920,
+        1080
+      ],
+      "labels_checked": 21,
+      "failures": [],
+      "curve_samples": 21,
+      "curve_samples_off_curve": 0,
+      "symmetry_axis_pixels": 336,
+      "gap_title_to_plot_css_px": 78.4,
+      "credit_clearance_below_plot_css_px": 21.8,
+      "pass": true,
+      "resolution": "1920x1080",
+      "requested_time_s": 45,
+      "file": "1920x1080-45s.png",
+      "ui_time_readout": "45,00 s",
+      "canvas_rect_css_px": {
+        "x": 353.5,
+        "y": 111,
+        "w": 1198,
+        "h": 740.12
+      },
+      "label_mode": "inline",
+      "layout_diagnostics": [],
+      "type_sizes_css_px": {
+        "title": 32.74,
+        "subtitle": 20.3,
+        "tick": 16.76,
+        "point": 18.3,
+        "axisName": 21.83,
+        "credit": 19.83,
+        "curve": 5.38
+      },
+      "horizontal_overflow": false,
+      "controls_visible_without_scroll": true,
+      "note_visible_without_scroll": true,
+      "page_scroll_height": 1080,
+      "plot_css_px": {
+        "w": 1048,
+        "h": 524.0
+      },
+      "manual_inspection": {
+        "inspected_individually": true,
+        "verdict": "aprovada",
+        "notes": "Legível. Título com folga acima do gráfico; y no topo do eixo vertical e x na ponta do eixo horizontal; (3, 0) à esquerda e acima da raiz, sem cruzar a curva; crédito abaixo da área plotável; curva, raízes, vértice, intercepto e eixo de simetria nas posições corretas. Observação estética: o espaço reservado ao subtítulo (usado nas outras cenas) deixa uma faixa vazia entre título e gráfico na cena final."
+      }
+    },
+    {
+      "image_size": [
+        1366,
+        768
+      ],
+      "labels_checked": 21,
+      "failures": [],
+      "curve_samples": 21,
+      "curve_samples_off_curve": 0,
+      "symmetry_axis_pixels": 128,
+      "gap_title_to_plot_css_px": 72.9,
+      "credit_clearance_below_plot_css_px": 20.1,
+      "pass": true,
+      "resolution": "1366x768",
+      "requested_time_s": 44.9,
+      "file": "1366x768-44_9s.png",
+      "ui_time_readout": "44,90 s",
+      "canvas_rect_css_px": {
+        "x": 213,
+        "y": 74,
+        "w": 925,
+        "h": 595.78
+      },
+      "label_mode": "inline",
+      "layout_diagnostics": [],
+      "type_sizes_css_px": {
+        "title": 29.24,
+        "subtitle": 18.9,
+        "tick": 15.54,
+        "point": 16.9,
+        "axisName": 20.26,
+        "credit": 18.26,
+        "curve": 4.77
+      },
+      "horizontal_overflow": false,
+      "controls_visible_without_scroll": true,
+      "note_visible_without_scroll": true,
+      "page_scroll_height": 768,
+      "plot_css_px": {
+        "w": 809,
+        "h": 404.5
+      },
+      "manual_inspection": {
+        "inspected_individually": true,
+        "verdict": "aprovada",
+        "notes": "Legível. Título com folga acima do gráfico; y no topo do eixo vertical e x na ponta do eixo horizontal; (3, 0) à esquerda e acima da raiz, sem cruzar a curva; crédito abaixo da área plotável; curva, raízes, vértice, intercepto e eixo de simetria nas posições corretas. Controles e nota visíveis sem rolagem. Custo: o canvas tem 925 px de largura (antes 1198), de modo que a área plotável é menor."
+      }
+    },
+    {
+      "image_size": [
+        1366,
+        768
+      ],
+      "labels_checked": 21,
+      "failures": [],
+      "curve_samples": 21,
+      "curve_samples_off_curve": 0,
+      "symmetry_axis_pixels": 128,
+      "gap_title_to_plot_css_px": 72.9,
+      "credit_clearance_below_plot_css_px": 20.1,
+      "pass": true,
+      "resolution": "1366x768",
+      "requested_time_s": 45,
+      "file": "1366x768-45s.png",
+      "ui_time_readout": "45,00 s",
+      "canvas_rect_css_px": {
+        "x": 213,
+        "y": 74,
+        "w": 925,
+        "h": 595.78
+      },
+      "label_mode": "inline",
+      "layout_diagnostics": [],
+      "type_sizes_css_px": {
+        "title": 29.24,
+        "subtitle": 18.9,
+        "tick": 15.54,
+        "point": 16.9,
+        "axisName": 20.26,
+        "credit": 18.26,
+        "curve": 4.77
+      },
+      "horizontal_overflow": false,
+      "controls_visible_without_scroll": true,
+      "note_visible_without_scroll": true,
+      "page_scroll_height": 768,
+      "plot_css_px": {
+        "w": 809,
+        "h": 404.5
+      },
+      "manual_inspection": {
+        "inspected_individually": true,
+        "verdict": "aprovada",
+        "notes": "Legível. Título com folga acima do gráfico; y no topo do eixo vertical e x na ponta do eixo horizontal; (3, 0) à esquerda e acima da raiz, sem cruzar a curva; crédito abaixo da área plotável; curva, raízes, vértice, intercepto e eixo de simetria nas posições corretas. Controles e nota visíveis sem rolagem. Custo: o canvas tem 925 px de largura (antes 1198), de modo que a área plotável é menor."
+      }
+    },
+    {
+      "image_size": [
+        1024,
+        768
+      ],
+      "labels_checked": 21,
+      "failures": [],
+      "curve_samples": 21,
+      "curve_samples_off_curve": 0,
+      "symmetry_axis_pixels": 128,
+      "gap_title_to_plot_css_px": 72.9,
+      "credit_clearance_below_plot_css_px": 20.1,
+      "pass": true,
+      "resolution": "1024x768",
+      "requested_time_s": 44.9,
+      "file": "1024x768-44_9s.png",
+      "ui_time_readout": "44,90 s",
+      "canvas_rect_css_px": {
+        "x": 42,
+        "y": 74,
+        "w": 925,
+        "h": 595.78
+      },
+      "label_mode": "inline",
+      "layout_diagnostics": [],
+      "type_sizes_css_px": {
+        "title": 29.24,
+        "subtitle": 18.9,
+        "tick": 15.54,
+        "point": 16.9,
+        "axisName": 20.26,
+        "credit": 18.26,
+        "curve": 4.77
+      },
+      "horizontal_overflow": false,
+      "controls_visible_without_scroll": true,
+      "note_visible_without_scroll": true,
+      "page_scroll_height": 768,
+      "plot_css_px": {
+        "w": 809,
+        "h": 404.5
+      },
+      "manual_inspection": {
+        "inspected_individually": true,
+        "verdict": "aprovada",
+        "notes": "Legível. Título com folga acima do gráfico; y no topo do eixo vertical e x na ponta do eixo horizontal; (3, 0) à esquerda e acima da raiz, sem cruzar a curva; crédito abaixo da área plotável; curva, raízes, vértice, intercepto e eixo de simetria nas posições corretas. Controles e nota visíveis sem rolagem."
+      }
+    },
+    {
+      "image_size": [
+        1024,
+        768
+      ],
+      "labels_checked": 21,
+      "failures": [],
+      "curve_samples": 21,
+      "curve_samples_off_curve": 0,
+      "symmetry_axis_pixels": 128,
+      "gap_title_to_plot_css_px": 72.9,
+      "credit_clearance_below_plot_css_px": 20.1,
+      "pass": true,
+      "resolution": "1024x768",
+      "requested_time_s": 45,
+      "file": "1024x768-45s.png",
+      "ui_time_readout": "45,00 s",
+      "canvas_rect_css_px": {
+        "x": 42,
+        "y": 74,
+        "w": 925,
+        "h": 595.78
+      },
+      "label_mode": "inline",
+      "layout_diagnostics": [],
+      "type_sizes_css_px": {
+        "title": 29.24,
+        "subtitle": 18.9,
+        "tick": 15.54,
+        "point": 16.9,
+        "axisName": 20.26,
+        "credit": 18.26,
+        "curve": 4.77
+      },
+      "horizontal_overflow": false,
+      "controls_visible_without_scroll": true,
+      "note_visible_without_scroll": true,
+      "page_scroll_height": 768,
+      "plot_css_px": {
+        "w": 809,
+        "h": 404.5
+      },
+      "manual_inspection": {
+        "inspected_individually": true,
+        "verdict": "aprovada",
+        "notes": "Legível. Título com folga acima do gráfico; y no topo do eixo vertical e x na ponta do eixo horizontal; (3, 0) à esquerda e acima da raiz, sem cruzar a curva; crédito abaixo da área plotável; curva, raízes, vértice, intercepto e eixo de simetria nas posições corretas. Controles e nota visíveis sem rolagem."
+      }
+    },
+    {
+      "image_size": [
+        768,
+        1024
+      ],
+      "labels_checked": 21,
+      "failures": [],
+      "curve_samples": 21,
+      "curve_samples_off_curve": 0,
+      "symmetry_axis_pixels": 96,
+      "gap_title_to_plot_css_px": 68.4,
+      "credit_clearance_below_plot_css_px": 18.7,
+      "pass": true,
+      "resolution": "768x1024",
+      "requested_time_s": 44.9,
+      "file": "768x1024-44_9s.png",
+      "ui_time_readout": "44,90 s",
+      "canvas_rect_css_px": {
+        "x": 25,
+        "y": 97,
+        "w": 703,
+        "h": 478.59
+      },
+      "label_mode": "inline",
+      "layout_diagnostics": [],
+      "type_sizes_css_px": {
+        "title": 26.4,
+        "subtitle": 17.76,
+        "tick": 14.54,
+        "point": 15.76,
+        "axisName": 18.98,
+        "credit": 16.98,
+        "curve": 4.27
+      },
+      "horizontal_overflow": false,
+      "controls_visible_without_scroll": true,
+      "note_visible_without_scroll": true,
+      "page_scroll_height": 1024,
+      "plot_css_px": {
+        "w": 615,
+        "h": 307.5
+      },
+      "manual_inspection": {
+        "inspected_individually": true,
+        "verdict": "aprovada",
+        "notes": "Legível. Título com folga acima do gráfico; y no topo do eixo vertical e x na ponta do eixo horizontal; (3, 0) à esquerda e acima da raiz, sem cruzar a curva; crédito abaixo da área plotável; curva, raízes, vértice, intercepto e eixo de simetria nas posições corretas. Numeração do eixo y dos valores 4 e 5 à direita do eixo (a curva ocuparia o lado esquerdo). Tempo na mesma linha da linha do tempo."
+      }
+    },
+    {
+      "image_size": [
+        768,
+        1024
+      ],
+      "labels_checked": 21,
+      "failures": [],
+      "curve_samples": 21,
+      "curve_samples_off_curve": 0,
+      "symmetry_axis_pixels": 96,
+      "gap_title_to_plot_css_px": 68.4,
+      "credit_clearance_below_plot_css_px": 18.7,
+      "pass": true,
+      "resolution": "768x1024",
+      "requested_time_s": 45,
+      "file": "768x1024-45s.png",
+      "ui_time_readout": "45,00 s",
+      "canvas_rect_css_px": {
+        "x": 25,
+        "y": 97,
+        "w": 703,
+        "h": 478.59
+      },
+      "label_mode": "inline",
+      "layout_diagnostics": [],
+      "type_sizes_css_px": {
+        "title": 26.4,
+        "subtitle": 17.76,
+        "tick": 14.54,
+        "point": 15.76,
+        "axisName": 18.98,
+        "credit": 16.98,
+        "curve": 4.27
+      },
+      "horizontal_overflow": false,
+      "controls_visible_without_scroll": true,
+      "note_visible_without_scroll": true,
+      "page_scroll_height": 1024,
+      "plot_css_px": {
+        "w": 615,
+        "h": 307.5
+      },
+      "manual_inspection": {
+        "inspected_individually": true,
+        "verdict": "aprovada",
+        "notes": "Legível. Título com folga acima do gráfico; y no topo do eixo vertical e x na ponta do eixo horizontal; (3, 0) à esquerda e acima da raiz, sem cruzar a curva; crédito abaixo da área plotável; curva, raízes, vértice, intercepto e eixo de simetria nas posições corretas. Numeração do eixo y dos valores 4 e 5 à direita do eixo (a curva ocuparia o lado esquerdo). Tempo na mesma linha da linha do tempo."
+      }
+    },
+    {
+      "image_size": [
+        390,
+        844
+      ],
+      "labels_checked": 22,
+      "failures": [],
+      "curve_samples": 21,
+      "curve_samples_off_curve": 0,
+      "symmetry_axis_pixels": 74,
+      "gap_title_to_plot_css_px": 83.2,
+      "credit_clearance_below_plot_css_px": 48.8,
+      "pass": true,
+      "resolution": "390x844",
+      "requested_time_s": 44.9,
+      "file": "390x844-44_9s.png",
+      "ui_time_readout": "44,90 s",
+      "canvas_rect_css_px": {
+        "x": 13,
+        "y": 98,
+        "w": 364,
+        "h": 370.59
+      },
+      "label_mode": "legend",
+      "layout_diagnostics": [],
+      "type_sizes_css_px": {
+        "title": 22.05,
+        "subtitle": 16.02,
+        "tick": 13.02,
+        "point": 14.02,
+        "axisName": 17.02,
+        "credit": 15.02,
+        "curve": 3.51
+      },
+      "horizontal_overflow": false,
+      "controls_visible_without_scroll": true,
+      "note_visible_without_scroll": true,
+      "page_scroll_height": 844,
+      "plot_css_px": {
+        "w": 300,
+        "h": 150.0
+      },
+      "manual_inspection": {
+        "inspected_individually": true,
+        "verdict": "aprovada com ressalvas",
+        "notes": "Legível, com ressalvas. Textos de 13 a 22 px reais. As coordenadas estão em legenda abaixo do gráfico, com marcadores coloridos, e não ao lado dos pontos (a bacia entre as raízes tem cerca de 95 px). As duas raízes têm a mesma cor, então a associação é pelo valor da coordenada. Numeração 2 do eixo x acima do eixo (o vértice ocupa o espaço abaixo). Área plotável pequena (cerca de 300×150 px) por causa da razão de escala 7:3 preservada. Crédito, legenda, controles e tempo sem sobreposição."
+      }
+    },
+    {
+      "image_size": [
+        390,
+        844
+      ],
+      "labels_checked": 22,
+      "failures": [],
+      "curve_samples": 21,
+      "curve_samples_off_curve": 0,
+      "symmetry_axis_pixels": 74,
+      "gap_title_to_plot_css_px": 83.2,
+      "credit_clearance_below_plot_css_px": 48.8,
+      "pass": true,
+      "resolution": "390x844",
+      "requested_time_s": 45,
+      "file": "390x844-45s.png",
+      "ui_time_readout": "45,00 s",
+      "canvas_rect_css_px": {
+        "x": 13,
+        "y": 98,
+        "w": 364,
+        "h": 370.59
+      },
+      "label_mode": "legend",
+      "layout_diagnostics": [],
+      "type_sizes_css_px": {
+        "title": 22.05,
+        "subtitle": 16.02,
+        "tick": 13.02,
+        "point": 14.02,
+        "axisName": 17.02,
+        "credit": 15.02,
+        "curve": 3.51
+      },
+      "horizontal_overflow": false,
+      "controls_visible_without_scroll": true,
+      "note_visible_without_scroll": true,
+      "page_scroll_height": 844,
+      "plot_css_px": {
+        "w": 300,
+        "h": 150.0
+      },
+      "manual_inspection": {
+        "inspected_individually": true,
+        "verdict": "aprovada com ressalvas",
+        "notes": "Legível, com ressalvas. Textos de 13 a 22 px reais. As coordenadas estão em legenda abaixo do gráfico, com marcadores coloridos, e não ao lado dos pontos (a bacia entre as raízes tem cerca de 95 px). As duas raízes têm a mesma cor, então a associação é pelo valor da coordenada. Numeração 2 do eixo x acima do eixo (o vértice ocupa o espaço abaixo). Área plotável pequena (cerca de 300×150 px) por causa da razão de escala 7:3 preservada. Crédito, legenda, controles e tempo sem sobreposição."
+      }
+    }
+  ],
+  "browser_runs": [
+    {
+      "resolution": "1920x1080",
+      "functional": {
+        "restart_inicial": {
+          "pass": true,
+          "detail": "0,00 s"
+        },
+        "play": {
+          "pass": true,
+          "detail": "0 -> 1.18 s em ~1,2 s"
+        },
+        "pause": {
+          "pass": true,
+          "detail": "pausou em 1.23 s e permaneceu em 1.23 s"
+        },
+        "resume": {
+          "pass": true,
+          "detail": "retomou de 1.23 s e chegou a 1.82 s (não voltou a 0)"
+        },
+        "restart": {
+          "pass": true,
+          "detail": "0.00 s e permaneceu parado"
+        },
+        "seek_28": {
+          "pass": true,
+          "detail": "28,00 s"
+        },
+        "seek_durante_reproducao_pausa": {
+          "pass": true,
+          "detail": "12.50 s e sem avanço"
+        },
+        "reproducao_ate_o_final": {
+          "pass": true,
+          "detail": "readout 45,00 s"
+        },
+        "final_permanece_parado": {
+          "pass": true,
+          "detail": "45,00 s"
+        },
+        "play_no_final_reinicia": {
+          "pass": true,
+          "detail": "após reproduzir no final: 0.38 s"
+        },
+        "seek_45": {
+          "pass": true,
+          "detail": "45,00 s"
+        }
+      },
+      "functional_pass": true,
+      "console_messages": [],
+      "page_errors": [],
+      "failed_requests": [],
+      "http_responses": 10,
+      "http_non_200": []
+    },
+    {
+      "resolution": "1366x768",
+      "functional": {
+        "restart_inicial": {
+          "pass": true,
+          "detail": "0,00 s"
+        },
+        "play": {
+          "pass": true,
+          "detail": "0 -> 1.18 s em ~1,2 s"
+        },
+        "pause": {
+          "pass": true,
+          "detail": "pausou em 1.22 s e permaneceu em 1.22 s"
+        },
+        "resume": {
+          "pass": true,
+          "detail": "retomou de 1.22 s e chegou a 1.80 s (não voltou a 0)"
+        },
+        "restart": {
+          "pass": true,
+          "detail": "0.00 s e permaneceu parado"
+        },
+        "seek_28": {
+          "pass": true,
+          "detail": "28,00 s"
+        },
+        "seek_durante_reproducao_pausa": {
+          "pass": true,
+          "detail": "12.50 s e sem avanço"
+        },
+        "reproducao_ate_o_final": {
+          "pass": true,
+          "detail": "readout 45,00 s"
+        },
+        "final_permanece_parado": {
+          "pass": true,
+          "detail": "45,00 s"
+        },
+        "play_no_final_reinicia": {
+          "pass": true,
+          "detail": "após reproduzir no final: 0.38 s"
+        },
+        "seek_45": {
+          "pass": true,
+          "detail": "45,00 s"
+        }
+      },
+      "functional_pass": true,
+      "console_messages": [],
+      "page_errors": [],
+      "failed_requests": [],
+      "http_responses": 10,
+      "http_non_200": []
+    },
+    {
+      "resolution": "1024x768",
+      "functional": {
+        "restart_inicial": {
+          "pass": true,
+          "detail": "0,00 s"
+        },
+        "play": {
+          "pass": true,
+          "detail": "0 -> 1.18 s em ~1,2 s"
+        },
+        "pause": {
+          "pass": true,
+          "detail": "pausou em 1.22 s e permaneceu em 1.22 s"
+        },
+        "resume": {
+          "pass": true,
+          "detail": "retomou de 1.22 s e chegou a 1.80 s (não voltou a 0)"
+        },
+        "restart": {
+          "pass": true,
+          "detail": "0.00 s e permaneceu parado"
+        },
+        "seek_28": {
+          "pass": true,
+          "detail": "28,00 s"
+        },
+        "seek_durante_reproducao_pausa": {
+          "pass": true,
+          "detail": "12.50 s e sem avanço"
+        },
+        "reproducao_ate_o_final": {
+          "pass": true,
+          "detail": "readout 45,00 s"
+        },
+        "final_permanece_parado": {
+          "pass": true,
+          "detail": "45,00 s"
+        },
+        "play_no_final_reinicia": {
+          "pass": true,
+          "detail": "após reproduzir no final: 0.38 s"
+        },
+        "seek_45": {
+          "pass": true,
+          "detail": "45,00 s"
+        }
+      },
+      "functional_pass": true,
+      "console_messages": [],
+      "page_errors": [],
+      "failed_requests": [],
+      "http_responses": 10,
+      "http_non_200": []
+    },
+    {
+      "resolution": "768x1024",
+      "functional": {
+        "restart_inicial": {
+          "pass": true,
+          "detail": "0,00 s"
+        },
+        "play": {
+          "pass": true,
+          "detail": "0 -> 1.18 s em ~1,2 s"
+        },
+        "pause": {
+          "pass": true,
+          "detail": "pausou em 1.22 s e permaneceu em 1.22 s"
+        },
+        "resume": {
+          "pass": true,
+          "detail": "retomou de 1.22 s e chegou a 1.80 s (não voltou a 0)"
+        },
+        "restart": {
+          "pass": true,
+          "detail": "0.00 s e permaneceu parado"
+        },
+        "seek_28": {
+          "pass": true,
+          "detail": "28,00 s"
+        },
+        "seek_durante_reproducao_pausa": {
+          "pass": true,
+          "detail": "12.50 s e sem avanço"
+        },
+        "reproducao_ate_o_final": {
+          "pass": true,
+          "detail": "readout 45,00 s"
+        },
+        "final_permanece_parado": {
+          "pass": true,
+          "detail": "45,00 s"
+        },
+        "play_no_final_reinicia": {
+          "pass": true,
+          "detail": "após reproduzir no final: 0.38 s"
+        },
+        "seek_45": {
+          "pass": true,
+          "detail": "45,00 s"
+        }
+      },
+      "functional_pass": true,
+      "console_messages": [],
+      "page_errors": [],
+      "failed_requests": [],
+      "http_responses": 10,
+      "http_non_200": []
+    },
+    {
+      "resolution": "390x844",
+      "functional": {
+        "restart_inicial": {
+          "pass": true,
+          "detail": "0,00 s"
+        },
+        "play": {
+          "pass": true,
+          "detail": "0 -> 1.18 s em ~1,2 s"
+        },
+        "pause": {
+          "pass": true,
+          "detail": "pausou em 1.22 s e permaneceu em 1.22 s"
+        },
+        "resume": {
+          "pass": true,
+          "detail": "retomou de 1.22 s e chegou a 1.80 s (não voltou a 0)"
+        },
+        "restart": {
+          "pass": true,
+          "detail": "0.00 s e permaneceu parado"
+        },
+        "seek_28": {
+          "pass": true,
+          "detail": "28,00 s"
+        },
+        "seek_durante_reproducao_pausa": {
+          "pass": true,
+          "detail": "12.50 s e sem avanço"
+        },
+        "reproducao_ate_o_final": {
+          "pass": true,
+          "detail": "readout 45,00 s"
+        },
+        "final_permanece_parado": {
+          "pass": true,
+          "detail": "45,00 s"
+        },
+        "play_no_final_reinicia": {
+          "pass": true,
+          "detail": "após reproduzir no final: 0.38 s"
+        },
+        "seek_45": {
+          "pass": true,
+          "detail": "45,00 s"
+        }
+      },
+      "functional_pass": true,
+      "console_messages": [],
+      "page_errors": [],
+      "failed_requests": [],
+      "http_responses": 10,
+      "http_non_200": []
+    }
+  ],
+  "viewport_changes_without_reload": {
+    "steps": [
+      {
+        "viewport": "1024x768",
+        "canvas": [
+          925,
+          596
+        ],
+        "label_mode": "inline",
+        "controls_visible": true
+      },
+      {
+        "viewport": "390x844",
+        "canvas": [
+          364,
+          371
+        ],
+        "label_mode": "legend",
+        "controls_visible": true
+      },
+      {
+        "viewport": "768x1024",
+        "canvas": [
+          703,
+          479
+        ],
+        "label_mode": "inline",
+        "controls_visible": true
+      },
+      {
+        "viewport": "1366x768",
+        "canvas": [
+          925,
+          596
+        ],
+        "label_mode": "inline",
+        "controls_visible": true
+      }
+    ],
+    "errors": []
+  },
+  "manual_inspection_summary": {
+    "images_inspected": 10,
+    "extra_image_inspected": "extra-390x844-45s-dpr2.png (versão anterior ao último ajuste de controles, usada só para conferir nitidez em 2x)",
+    "criteria": {
+      "1_legibilidade_nas_dez": "atendido, com ressalvas no mobile",
+      "2_rotulos_cortados_ou_sobrepostos": "nenhum",
+      "3_curva_correta": "atendido",
+      "4_controles": "atendido",
+      "5_testes_automatizados": "atendido (31/31)",
+      "6_desktop_consistente": "atendido",
+      "7_mobile_legivel": "atendido com ressalvas (P1, P2, P4)"
+    },
+    "approval": "parcial: critérios 1 e 7 atendidos com ressalvas registradas; não declarar aprovação integral"
+  },
+  "pending": [
+    "P1 razão de escala x:y 7:3 herdada (plano não isotrópico); decisão de autoria",
+    "P2 área plotável pequena em telas estreitas",
+    "P3 validação só em Chromium; sem leitor de tela",
+    "P4 mobile usa legenda para as coordenadas, não rótulos ao lado dos pontos",
+    "P5 em 1366x768 o canvas fica menor para manter os controles visíveis"
+  ],
+  "mathematical_logic_changed": false
+}
