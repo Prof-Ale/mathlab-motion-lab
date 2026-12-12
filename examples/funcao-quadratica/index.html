@@ -12,7 +12,9 @@ body{margin:0;padding:24px;font-family:system-ui,sans-serif;background:#f0eee9;c
 main{max-width:1200px;margin:auto}
 h1{font-size:clamp(1.4rem,3vw,2.2rem);margin:0 0 6px}
 p{color:var(--muted);margin:0 0 18px}
+.mobile-hint{display:none}
 .stage{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 8px 30px #172b4d12}
+.stage:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 /* O tamanho do canvas é definido pelo script (largura e altura em px CSS); o aspect-ratio é só o valor inicial. */
 canvas{display:block;margin:0 auto;max-width:100%;aspect-ratio:16/9;height:auto}
 .graph-description{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:normal;border:0}
@@ -30,7 +32,11 @@ output{font-variant-numeric:tabular-nums;min-width:68px;text-align:right}
  body{padding:12px}
  p{margin-bottom:12px}
  .controls{padding:10px;gap:10px}
- .stage{overflow-x:auto;overscroll-behavior-x:contain}
+ .mobile-hint{display:block;font-size:.82rem;margin:0 0 8px;padding:0 2px;color:var(--muted)}
+ .stage{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:auto;scrollbar-color:var(--accent) var(--line)}
+ .stage::-webkit-scrollbar{height:12px}
+ .stage::-webkit-scrollbar-track{background:var(--line);border-radius:8px}
+ .stage::-webkit-scrollbar-thumb{background:var(--accent);border:2px solid var(--line);border-radius:8px}
  canvas{max-width:none;margin:0}
 }
 /* Telas baixas em paisagem (por exemplo 1366×768): moldura compacta para os controles caberem sem rolagem. */
@@ -46,7 +52,8 @@ output{font-variant-numeric:tabular-nums;min-width:68px;text-align:right}
 </head>
 <body><main>
 <h1>Função quadrática</h1><p>Da expressão algébrica aos pontos que definem a parábola.</p>
-<section class="stage" aria-label="Animação da função quadrática">
+<p id="mobile-scroll-hint" class="mobile-hint">No celular, deslize o gráfico horizontalmente para visualizar toda a parábola e os valores dos eixos.</p>
+<section class="stage" tabindex="0" aria-label="Área do gráfico. Em telas estreitas, use as setas do teclado ou deslize horizontalmente para explorar o gráfico completo." aria-describedby="mobile-scroll-hint">
 <canvas id="film" role="img" aria-describedby="graph-description" aria-label="Animação do gráfico da função quadrática. A descrição textual completa está disponível logo após o gráfico."></canvas>
 <div id="graph-description" class="graph-description" tabindex="0"><h2>Descrição do gráfico da função quadrática</h2><p>A função representada é f(x) = x² − 4x + 3. A parábola tem concavidade voltada para cima.</p><ul><li>Primeira raiz: (1, 0), indicada por um círculo.</li><li>Segunda raiz: (3, 0), indicada por um losango.</li><li>Vértice: V = (2, −1), ponto de mínimo.</li><li>Intercepto no eixo vertical: (0, 3).</li><li>Eixo de simetria: x = 2.</li></ul><p>Tabela de valores:</p><table><caption>Valores da função quadrática</caption><thead><tr><th scope="col">x</th><th scope="col">f(x)</th></tr></thead><tbody><tr><td>−1</td><td>8</td></tr><tr><td>0</td><td>3</td></tr><tr><td>1</td><td>0</td></tr><tr><td>2</td><td>−1</td></tr><tr><td>3</td><td>0</td></tr><tr><td>4</td><td>3</td></tr><tr><td>5</td><td>8</td></tr></tbody></table></div>
 <div class="controls">
