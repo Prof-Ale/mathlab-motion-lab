@@ -13,7 +13,7 @@ Consulte as versões vigentes de:
 - docs/plano-validacao.md
 - docs/arquitetura.md
 
-O documento contrato-projeto.md ainda é uma proposta conceitual. Até existir JSON Schema formal com testes, não o apresente como formato automaticamente validado nem afirme que o importador do MathLab Aulas Visuais está implementado.
+O schema normativo está em schemas/animation-project-0.1.0.schema.json e o validador estrutural e temporal em src/project-validator.js. Use examples/contract/funcao-quadratica-project.json como piloto. O importador do MathLab Aulas Visuais ainda não foi implementado.
 
 ## Missão
 
