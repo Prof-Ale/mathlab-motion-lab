@@ -124,12 +124,13 @@ function buildLayout({width,height,scenes,measure,labelMode}){
   const item={text:label,value:k,...pick};xTicks.push(item);placed.push(pick.rect);
   if(pick.collisions)diagnostics.push({kind:"xTick",text:label,collisions:pick.collisions});
  }
+ let yTicksOnRight=false; // depois que um valor vai para a direita, os maiores acompanham (evita o 4 de um lado e o 5 do outro)
  for(let k=Math.ceil(WORLD.yMin);k<=WORLD.yMax;k++){
   if(k===0)continue;const p=toScreen(0,k),label=String(k),w=measure(label,ts.tick,600);
-  const pick=chooseCandidate([
-   {rect:textRect(p.x-gapY,p.y,w,tickH,"right","middle"),x:p.x-gapY,y:p.y,align:"right",baseline:"middle"},
-   {rect:textRect(p.x+gapY,p.y,w,tickH,"left","middle"),x:p.x+gapY,y:p.y,align:"left",baseline:"middle"}
-  ],tickObstacles());
+  const leftC={rect:textRect(p.x-gapY,p.y,w,tickH,"right","middle"),x:p.x-gapY,y:p.y,align:"right",baseline:"middle"};
+  const rightC={rect:textRect(p.x+gapY,p.y,w,tickH,"left","middle"),x:p.x+gapY,y:p.y,align:"left",baseline:"middle"};
+  const pick=chooseCandidate(yTicksOnRight?[rightC,leftC]:[leftC,rightC],tickObstacles());
+  if(pick.align==="left")yTicksOnRight=true;
   const item={text:label,value:k,...pick};yTicks.push(item);placed.push(pick.rect);
   if(pick.collisions)diagnostics.push({kind:"yTick",text:label,collisions:pick.collisions});
  }
