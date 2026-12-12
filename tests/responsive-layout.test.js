@@ -5,6 +5,7 @@ import {createAnimationEngine} from "../src/animation-engine.js";
 import {createSceneEngine} from "../src/scene-engine.js";
 import {scenes,quadratic} from "../examples/funcao-quadratica/model.js";
 import {renderQuadraticScene} from "../examples/funcao-quadratica/render.js";
+import {drawPoint} from "../src/canvas2d.js";
 import {FILM_UNIT,PLOT_ASPECT,WORLD,createQuadraticLayout,fitQuadraticLayout,typeScale} from "../examples/funcao-quadratica/layout.js";
 
 // Larguras de desenho que correspondem aos cinco viewports validados (largura útil do canvas).
@@ -118,11 +119,11 @@ test("o título tem folga em relação ao gráfico e o crédito fica abaixo da �
 test("a cena final desenha curva, 4 pontos e todos os textos dentro do canvas em cada largura",()=>{
  for(const w of WIDTHS){
   const L=createQuadraticLayout({width:w,scenes});
-  const calls=[];let arcs=0,lines=0;
-  const ctx={save(){},restore(){},beginPath(){},rect(){},clip(){},moveTo(){},lineTo(){lines++;},stroke(){},fill(){},arc(){arcs++;},setLineDash(){},fillText(t,x,y){calls.push({t,x,y});}};
+  const calls=[];let fills=0,lines=0;
+  const ctx={save(){},restore(){},beginPath(){},rect(){},clip(){},moveTo(){},lineTo(){lines++;},stroke(){},fill(){fills++;},arc(){},setLineDash(){},fillText(t,x,y){calls.push({t,x,y});}};
   renderQuadraticScene(ctx,{...scenes.find(s=>s.id==="closing"),progress:1},{time:45},L);
   assert.ok(lines>300);
-  assert.equal(arcs,L.labelMode==="legend"?8:4,"4 pontos (e 4 marcadores na legenda, se houver)");
+  assert.equal(fills,L.labelMode==="legend"?8:4,"4 pontos (e 4 marcadores na legenda, se houver)");
   for(const c of calls)assert.ok(c.x>=0&&c.x<=L.width&&c.y>=0&&c.y<=L.height,`texto "${c.t}" fora do canvas em ${w}`);
   const credit=calls.find(c=>c.t==="MathLab Motion Lab");assert.ok(credit&&credit.y>L.plot.bottom);
   for(const t of ["x","y","(1, 0)","(3, 0)","V (2, −1)","(0, 3)"])assert.ok(calls.some(c=>c.t===t),`falta o texto ${t} em ${w}`);
@@ -146,4 +147,17 @@ test("fitQuadraticLayout respeita a altura disponível sem remover conteúdo",()
  const impossible=fitQuadraticLayout({maxWidth:1198,maxHeight:100,scenes});
  assert.equal(impossible.width,560,"na impossibilidade a largura mínima é usada e a página rola");
  assert.equal(fitQuadraticLayout({maxWidth:1198,scenes}).width,1198);
+});
+
+
+test("marcador losangular usa geometria própria sem arco artificial",()=>{let arcs=0,lines=0,fills=0;const ctx={save(){},restore(){},beginPath(){},arc(){arcs++;},moveTo(){},lineTo(){lines++;},fill(){fills++;}};drawPoint(ctx,{x:10,y:10},{shape:"diamond",radius:6});assert.equal(arcs,0);assert.equal(lines,4);assert.equal(fills,1);});
+
+
+test("fitQuadraticLayout mantém largura geométrica segura com DevTools acoplado",()=>{
+ const L=fitQuadraticLayout({maxWidth:180,maxHeight:500,scenes});
+ assert.equal(L.width,360);
+ assert.ok(L.plot.width>0);
+ assert.ok(L.plot.height>0);
+ assert.ok(L.plot.left>=0);
+ assert.ok(L.plot.right<=L.width);
 });
