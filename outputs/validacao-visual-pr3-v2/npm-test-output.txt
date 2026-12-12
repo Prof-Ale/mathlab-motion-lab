@@ -1,0 +1,200 @@
+
+> mathlab-motion-lab@0.2.0 test
+> node --test
+
+TAP version 13
+# Subtest: viewport maps world origin and round trips coordinates
+ok 1 - viewport maps world origin and round trips coordinates
+  ---
+  duration_ms: 1.103775
+  type: 'test'
+  ...
+# Subtest: viewport rejects invalid bounds
+ok 2 - viewport rejects invalid bounds
+  ---
+  duration_ms: 0.327856
+  type: 'test'
+  ...
+# Subtest: function sampling includes both endpoints and exact values
+ok 3 - function sampling includes both endpoints and exact values
+  ---
+  duration_ms: 0.151211
+  type: 'test'
+  ...
+# Subtest: quadratic model has correct roots, vertex and intercept
+ok 4 - quadratic model has correct roots, vertex and intercept
+  ---
+  duration_ms: 0.069271
+  type: 'test'
+  ...
+# Subtest: animation renderAt is deterministic and sets logical canvas size
+ok 5 - animation renderAt is deterministic and sets logical canvas size
+  ---
+  duration_ms: 0.493153
+  type: 'test'
+  ...
+# Subtest: final scene remains active at the film endpoint
+ok 6 - final scene remains active at the film endpoint
+  ---
+  duration_ms: 0.169269
+  type: 'test'
+  ...
+# Subtest: final scene remains visible at the exact film endpoint
+ok 7 - final scene remains visible at the exact film endpoint
+  ---
+  duration_ms: 0.135522
+  type: 'test'
+  ...
+# Subtest: closing scene renders the curve and all notable points without crossing its credit
+ok 8 - closing scene renders the curve and all notable points without crossing its credit
+  ---
+  duration_ms: 12.825718
+  type: 'test'
+  ...
+# Subtest: playback advances by timestamps, supports pause and seek
+ok 9 - playback advances by timestamps, supports pause and seek
+  ---
+  duration_ms: 0.419208
+  type: 'test'
+  ...
+# Subtest: playback clamps to duration and stops
+ok 10 - playback clamps to duration and stops
+  ---
+  duration_ms: 0.220666
+  type: 'test'
+  ...
+# Subtest: viewport aceita margens distintas e mantém ida e volta exata
+ok 11 - viewport aceita margens distintas e mantém ida e volta exata
+  ---
+  duration_ms: 4.1918
+  type: 'test'
+  ...
+# Subtest: engine redimensiona o bitmap por pixelRatio sem mudar as unidades de desenho
+ok 12 - engine redimensiona o bitmap por pixelRatio sem mudar as unidades de desenho
+  ---
+  duration_ms: 0.79165
+  type: 'test'
+  ...
+# Subtest: rótulos: quebra de linha, interseção e escolha de candidato
+ok 13 - rótulos: quebra de linha, interseção e escolha de candidato
+  ---
+  duration_ms: 0.631372
+  type: 'test'
+  ...
+# Subtest: a razão de escala x:y de 7:3 e a janela do plano valem em todos os tamanhos
+ok 14 - a razão de escala x:y de 7:3 e a janela do plano valem em todos os tamanhos
+  ---
+  duration_ms: 16.516935
+  type: 'test'
+  ...
+# Subtest: raízes, vértice, intercepto e eixo de simetria ficam nas coordenadas corretas
+ok 15 - raízes, vértice, intercepto e eixo de simetria ficam nas coordenadas corretas
+  ---
+  duration_ms: 10.97883
+  type: 'test'
+  ...
+# Subtest: tipografia tem pisos legíveis e não é proporcional à largura
+ok 16 - tipografia tem pisos legíveis e não é proporcional à largura
+  ---
+  duration_ms: 0.117433
+  type: 'test'
+  ...
+# Subtest: nenhum rótulo colide com a curva, os eixos, os pontos ou outros rótulos
+ok 17 - nenhum rótulo colide com a curva, os eixos, os pontos ou outros rótulos
+  ---
+  duration_ms: 12.447057
+  type: 'test'
+  ...
+# Subtest: a coordenada (3, 0) não é cruzada pela curva e o modo estreito usa legenda
+ok 18 - a coordenada (3, 0) não é cruzada pela curva e o modo estreito usa legenda
+  ---
+  duration_ms: 1.931598
+  type: 'test'
+  ...
+# Subtest: o título tem folga em relação ao gráfico e o crédito fica abaixo da área plotável
+ok 19 - o título tem folga em relação ao gráfico e o crédito fica abaixo da área plotável
+  ---
+  duration_ms: 3.408618
+  type: 'test'
+  ...
+# Subtest: a cena final desenha curva, 4 pontos e todos os textos dentro do canvas em cada largura
+ok 20 - a cena final desenha curva, 4 pontos e todos os textos dentro do canvas em cada largura
+  ---
+  duration_ms: 4.585389
+  type: 'test'
+  ...
+# Subtest: o eixo de simetria só aparece a partir de 32 s e é interrompido ao redor do dígito 2
+ok 21 - o eixo de simetria só aparece a partir de 32 s e é interrompido ao redor do dígito 2
+  ---
+  duration_ms: 0.7926
+  type: 'test'
+  ...
+# Subtest: fitQuadraticLayout respeita a altura disponível sem remover conteúdo
+ok 22 - fitQuadraticLayout respeita a altura disponível sem remover conteúdo
+  ---
+  duration_ms: 8.239639
+  type: 'test'
+  ...
+# Subtest: converte segundos e quadros
+ok 23 - converte segundos e quadros
+  ---
+  duration_ms: 0.976148
+  type: 'test'
+  ...
+# Subtest: ordena cenas e preserva sobreposição
+ok 24 - ordena cenas e preserva sobreposição
+  ---
+  duration_ms: 1.065733
+  type: 'test'
+  ...
+# Subtest: usa início inclusivo e fim exclusivo
+ok 25 - usa início inclusivo e fim exclusivo
+  ---
+  duration_ms: 0.143313
+  type: 'test'
+  ...
+# Subtest: preserva o instante exato de busca
+ok 26 - preserva o instante exato de busca
+  ---
+  duration_ms: 0.1765
+  type: 'test'
+  ...
+# Subtest: busca temporal é reproduzível em qualquer ordem
+ok 27 - busca temporal é reproduzível em qualquer ordem
+  ---
+  duration_ms: 0.192711
+  type: 'test'
+  ...
+# Subtest: limita instantes ao intervalo do filme
+ok 28 - limita instantes ao intervalo do filme
+  ---
+  duration_ms: 0.083316
+  type: 'test'
+  ...
+# Subtest: rejeita identificadores duplicados
+ok 29 - rejeita identificadores duplicados
+  ---
+  duration_ms: 0.292473
+  type: 'test'
+  ...
+# Subtest: rejeita intervalos inválidos ou além da duração
+ok 30 - rejeita intervalos inválidos ou além da duração
+  ---
+  duration_ms: 0.088579
+  type: 'test'
+  ...
+# Subtest: rejeita fps e duração inválidos
+ok 31 - rejeita fps e duração inválidos
+  ---
+  duration_ms: 0.227479
+  type: 'test'
+  ...
+1..31
+# tests 31
+# suites 0
+# pass 31
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 220.171969

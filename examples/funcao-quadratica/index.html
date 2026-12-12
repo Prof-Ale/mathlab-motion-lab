@@ -6,31 +6,80 @@
 <title>MathLab Motion Lab | Função quadrática</title>
 <style>
 :root{color-scheme:light;--ink:#172b4d;--muted:#536273;--paper:#fbfaf7;--line:#d8d5ce;--accent:#1769aa}
-*{box-sizing:border-box}body{margin:0;padding:24px;font-family:system-ui,sans-serif;background:#f0eee9;color:var(--ink)}main{max-width:1200px;margin:auto}h1{font-size:clamp(1.4rem,3vw,2.2rem);margin:0 0 6px}p{color:var(--muted);margin:0 0 18px}.stage{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 8px 30px #172b4d12}canvas{display:block;width:100%;height:auto;aspect-ratio:16/9}.controls{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:14px}.controls button{border:1px solid var(--line);border-radius:8px;background:white;padding:9px 15px;font:inherit;color:var(--ink);cursor:pointer}.controls button:focus-visible,input:focus-visible{outline:3px solid #1769aa;outline-offset:3px}.controls input{flex:1;min-width:180px;accent-color:var(--accent)}output{font-variant-numeric:tabular-nums;min-width:92px;text-align:right}.note{font-size:.9rem;margin-top:12px}
+*{box-sizing:border-box}
+html{scrollbar-gutter:stable}
+body{margin:0;padding:24px;font-family:system-ui,sans-serif;background:#f0eee9;color:var(--ink)}
+main{max-width:1200px;margin:auto}
+h1{font-size:clamp(1.4rem,3vw,2.2rem);margin:0 0 6px}
+p{color:var(--muted);margin:0 0 18px}
+.stage{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 8px 30px #172b4d12}
+/* O tamanho do canvas é definido pelo script (largura e altura em px CSS); o aspect-ratio é só o valor inicial. */
+canvas{display:block;margin:0 auto;max-width:100%;aspect-ratio:16/9;height:auto}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:14px}
+.controls button{min-height:44px;border:1px solid var(--line);border-radius:8px;background:white;padding:9px 15px;font:inherit;color:var(--ink);cursor:pointer}
+.controls button:focus-visible,input:focus-visible{outline:3px solid #1769aa;outline-offset:3px}
+.timeline{display:flex;align-items:center;gap:12px;flex:1 1 300px;min-width:0}
+.controls input{flex:1;min-width:90px;min-height:44px;accent-color:var(--accent)}
+output{font-variant-numeric:tabular-nums;min-width:68px;text-align:right}
+.note{font-size:.9rem;margin-top:12px}
+/* Telas estreitas: menos moldura para o gráfico ocupar a largura útil. */
+@media (max-width:600px){
+ html{scrollbar-gutter:auto}
+ body{padding:12px}
+ p{margin-bottom:12px}
+ .controls{padding:10px;gap:10px}
+}
+/* Telas baixas em paisagem (por exemplo 1366×768): moldura compacta para os controles caberem sem rolagem. */
+@media (max-height:820px) and (min-width:900px){
+ body{padding:12px 24px}
+ h1{font-size:1.5rem;margin-bottom:2px}
+ p{margin-bottom:10px}
+ .controls{padding:8px 14px}
+ .controls button,.controls input{min-height:40px}
+ .note{margin-top:8px;margin-bottom:0}
+}
 </style>
 </head>
 <body><main>
 <h1>Função quadrática</h1><p>Da expressão algébrica aos pontos que definem a parábola.</p>
 <section class="stage" aria-label="Animação da função quadrática">
-<canvas id="film" width="1920" height="1080" role="img" aria-label="Gráfico cartesiano da parábola f de x igual a x ao quadrado menos quatro x mais três. As raízes são um e três, o vértice é dois menos um e o intercepto vertical é zero três."></canvas>
+<canvas id="film" role="img" aria-label="Gráfico cartesiano da parábola f de x igual a x ao quadrado menos quatro x mais três. As raízes são um e três, o vértice é dois menos um e o intercepto vertical é zero três."></canvas>
 <div class="controls">
 <button id="play" type="button">Reproduzir</button><button id="pause" type="button">Pausar</button><button id="restart" type="button">Reiniciar</button>
-<label for="seek">Linha do tempo</label><input id="seek" type="range" min="0" max="45" step="0.01" value="0"><output id="time" for="seek">0,00 s</output>
+<div class="timeline"><label for="seek">Linha do tempo</label><input id="seek" type="range" min="0" max="45" step="0.01" value="0"><output id="time" for="seek">0,00 s</output></div>
 </div></section>
 <p class="note">A animação pode ser pausada e percorrida manualmente. O conteúdo matemático permanece disponível sem áudio.</p>
 </main>
 <script type="module">
 import {createSceneEngine} from "../../src/scene-engine.js";
 import {createAnimationEngine,createPlaybackController} from "../../src/animation-engine.js";
+import {createMeasure} from "../../src/core/labels.js";
 import {scenes} from "./model.js";import {renderQuadraticScene} from "./render.js";
-const duration=45,canvas=document.querySelector("#film"),seek=document.querySelector("#seek"),time=document.querySelector("#time");
+import {fitQuadraticLayout} from "./layout.js";
+const duration=45,canvas=document.querySelector("#film"),stage=document.querySelector(".stage"),seek=document.querySelector("#seek"),time=document.querySelector("#time");
 const sceneEngine=createSceneEngine({fps:30,duration,scenes});
-const animation=createAnimationEngine({canvas,sceneEngine,renderScene:renderQuadraticScene});
+const measure=createMeasure(canvas.getContext("2d"));
+let layout=null;
+const pixelRatio=()=>Math.min(3,window.devicePixelRatio||1);
+// Escolhe o maior layout que cabe na largura do palco e na altura restante da janela (controles visíveis).
+function fit(){
+ const used=document.body.offsetHeight-canvas.offsetHeight;
+ layout=fitQuadraticLayout({maxWidth:stage.clientWidth,maxHeight:window.innerHeight-used,scenes,measure});
+ canvas.style.width=`${layout.width}px`;canvas.style.height=`${layout.height}px`;
+ animation.resize(layout.width,layout.height,pixelRatio());
+ animation.renderAt(playback.currentTime);
+}
+layout=fitQuadraticLayout({maxWidth:stage.clientWidth,scenes,measure});
+const animation=createAnimationEngine({canvas,sceneEngine,logicalWidth:layout.width,logicalHeight:layout.height,pixelRatio:pixelRatio(),renderScene:(ctx,scene,state)=>renderQuadraticScene(ctx,scene,state,layout)});
 const playback=createPlaybackController({renderAt(t){animation.renderAt(t);seek.value=String(t);time.value=`${t.toFixed(2).replace(".",",")} s`;},duration});
 document.querySelector("#play").addEventListener("click",()=>playback.play());
 document.querySelector("#pause").addEventListener("click",()=>playback.pause());
 document.querySelector("#restart").addEventListener("click",()=>playback.restart());
 seek.addEventListener("input",()=>{playback.pause();playback.seek(Number(seek.value));});
-animation.renderAt(0);
+let pending=0;
+const schedule=()=>{if(!pending)pending=requestAnimationFrame(()=>{pending=0;fit();});};
+window.addEventListener("resize",schedule);
+new ResizeObserver(schedule).observe(stage);
+fit();
 </script>
 </body></html>

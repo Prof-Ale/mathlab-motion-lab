@@ -1,14 +1,30 @@
 import { clearCanvas } from "./canvas2d.js";
-/** Deterministic Canvas renderer. renderAt(seconds) never reads wall-clock time. */
-export function createAnimationEngine({canvas,sceneEngine,renderScene,background="#fbfaf7",logicalWidth=1920,logicalHeight=1080}={}){
+/**
+ * Deterministic Canvas renderer. renderAt(seconds) never reads wall-clock time.
+ * logicalWidth/logicalHeight são as unidades de desenho; pixelRatio multiplica a resolução do bitmap
+ * sem mudar as unidades. resize() permite que o desenho acompanhe o tamanho exibido.
+ */
+export function createAnimationEngine({canvas,sceneEngine,renderScene,background="#fbfaf7",logicalWidth=1920,logicalHeight=1080,pixelRatio=1}={}){
  if(!canvas||typeof canvas.getContext!=="function")throw new TypeError("canvas válido é obrigatório.");
  if(!sceneEngine||typeof sceneEngine.renderAt!=="function")throw new TypeError("sceneEngine válido é obrigatório.");
  if(typeof renderScene!=="function")throw new TypeError("renderScene deve ser uma função.");
- if(![logicalWidth,logicalHeight].every(Number.isFinite)||logicalWidth<=0||logicalHeight<=0)throw new RangeError("Dimensão lógica inválida.");
  const ctx=canvas.getContext("2d");if(!ctx)throw new Error("Canvas 2D indisponível neste ambiente.");
- canvas.width=logicalWidth;canvas.height=logicalHeight;
- function renderAt(seconds){const state=sceneEngine.renderAt(seconds);clearCanvas(ctx,logicalWidth,logicalHeight,background);for(const scene of state.activeScenes)renderScene(ctx,scene,state);return state;}
- return Object.freeze({canvas,context:ctx,width:logicalWidth,height:logicalHeight,duration:sceneEngine.duration,fps:sceneEngine.fps,renderAt});
+ let width=logicalWidth,height=logicalHeight,ratio=pixelRatio;
+ function validate(w,h,r){
+  if(![w,h].every(Number.isFinite)||w<=0||h<=0)throw new RangeError("Dimensão lógica inválida.");
+  if(!Number.isFinite(r)||r<=0)throw new RangeError("pixelRatio inválido.");
+ }
+ function apply(){canvas.width=Math.round(width*ratio);canvas.height=Math.round(height*ratio);}
+ validate(width,height,ratio);apply();
+ function resize(w,h,r=ratio){validate(w,h,r);width=w;height=h;ratio=r;apply();}
+ function renderAt(seconds){
+  const state=sceneEngine.renderAt(seconds);
+  if(typeof ctx.setTransform==="function")ctx.setTransform(ratio,0,0,ratio,0,0);
+  clearCanvas(ctx,width,height,background);
+  for(const scene of state.activeScenes)renderScene(ctx,scene,state);
+  return state;
+ }
+ return Object.freeze({canvas,context:ctx,get width(){return width;},get height(){return height;},get pixelRatio(){return ratio;},duration:sceneEngine.duration,fps:sceneEngine.fps,renderAt,resize});
 }
 /** Playback adapter: rAF schedules paints; elapsed timestamp drives film time. */
 export function createPlaybackController({renderAt,duration,requestFrame=globalThis.requestAnimationFrame?.bind(globalThis),cancelFrame=globalThis.cancelAnimationFrame?.bind(globalThis)}={}){

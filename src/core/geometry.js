@@ -1,15 +1,33 @@
 /** Pure coordinate and sampling helpers shared by renderers and tests. */
+
+/** Aceita um número (margem uniforme) ou {left,right,top,bottom}. */
+function normalizePadding(padding) {
+  if (typeof padding === "number") return { left: padding, right: padding, top: padding, bottom: padding };
+  if (padding && typeof padding === "object") {
+    const { left, right, top, bottom } = padding;
+    return { left, right, top, bottom };
+  }
+  throw new TypeError("padding deve ser número ou objeto {left,right,top,bottom}.");
+}
+
 export function createViewport({ width, height, xMin, xMax, yMin, yMax, padding = 72 }) {
-  for (const [key, value] of Object.entries({ width, height, xMin, xMax, yMin, yMax, padding })) {
+  const pad = normalizePadding(padding);
+  for (const [key, value] of Object.entries({ width, height, xMin, xMax, yMin, yMax, ...pad })) {
     if (!Number.isFinite(value)) throw new TypeError(`${key} deve ser finito.`);
   }
-  if (width <= 0 || height <= 0 || xMax <= xMin || yMax <= yMin || padding < 0 || padding * 2 >= Math.min(width, height)) {
+  if (width <= 0 || height <= 0 || xMax <= xMin || yMax <= yMin
+    || Math.min(pad.left, pad.right, pad.top, pad.bottom) < 0
+    || pad.left + pad.right >= width || pad.top + pad.bottom >= height) {
     throw new RangeError("Dimensões, limites ou margem inválidos.");
   }
-  const plotWidth = width - padding * 2, plotHeight = height - padding * 2;
-  return Object.freeze({ width, height, xMin, xMax, yMin, yMax, padding, plotWidth, plotHeight,
-    toScreen(x, y) { return Object.freeze({ x: padding + ((x-xMin)/(xMax-xMin))*plotWidth, y: height-padding-((y-yMin)/(yMax-yMin))*plotHeight }); },
-    toWorld(px, py) { return Object.freeze({ x: xMin+((px-padding)/plotWidth)*(xMax-xMin), y: yMin+((height-padding-py)/plotHeight)*(yMax-yMin) }); }
+  const plotWidth = width - pad.left - pad.right, plotHeight = height - pad.top - pad.bottom;
+  const plot = Object.freeze({ left: pad.left, top: pad.top, right: width - pad.right, bottom: height - pad.bottom, width: plotWidth, height: plotHeight });
+  return Object.freeze({ width, height, xMin, xMax, yMin, yMax,
+    // `padding` mantém o valor original quando uniforme; com margens distintas, a menor delas.
+    padding: typeof padding === "number" ? padding : Math.min(pad.left, pad.right, pad.top, pad.bottom),
+    pad: Object.freeze(pad), plot, plotWidth, plotHeight,
+    toScreen(x, y) { return Object.freeze({ x: plot.left + ((x-xMin)/(xMax-xMin))*plotWidth, y: plot.bottom-((y-yMin)/(yMax-yMin))*plotHeight }); },
+    toWorld(px, py) { return Object.freeze({ x: xMin+((px-plot.left)/plotWidth)*(xMax-xMin), y: yMin+((plot.bottom-py)/plotHeight)*(yMax-yMin) }); }
   });
 }
 export function sampleFunction(fn, xMin, xMax, count = 240) {

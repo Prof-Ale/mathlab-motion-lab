@@ -12,6 +12,13 @@ Mudanças relevantes do MathLab Motion Lab serão registradas aqui.
 - Demonstração web integrada da função quadrática com 45 segundos de linha temporal.
 - Testes de geometria, amostragem, matemática e reprodução.
 
+### Corrigido (apenas apresentação, sem alteração da lógica matemática)
+- Legibilidade em 390×844, 768×1024 e 1024×768: tipografia com piso legível por papel, desenho em pixels CSS com `devicePixelRatio`.
+- Título com folga em relação ao gráfico; rótulos `x` e `y` nas pontas dos eixos.
+- Coordenada `(3, 0)` não é mais cruzada pela curva; rótulos posicionados por candidatos sem colisão, com modo legenda em telas estreitas.
+- Em 1366×768 os controles ficam visíveis sem rolagem (canvas dimensionado pela largura e pela altura disponíveis).
+- Engine: `resize(largura, altura, pixelRatio)`; viewport com margens distintas. Ver `docs/decisoes-tecnicas-v0.2.2-layout-responsivo.md`.
+
 ### Limitações
 - Audio Engine e exportação de vídeo ainda não implementados.
 - Inspeção visual cross-browser e testes de pixels ainda pendentes.

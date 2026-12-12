@@ -5,5 +5,5 @@ export const scenes=Object.freeze([
  {id:"graph",start:12,end:25,data:{title:"Da expressão ao gráfico",subtitle:"Observe a concavidade e os pontos notáveis."}},
  {id:"roots",start:25,end:32,data:{title:"Raízes: x = 1 e x = 3",subtitle:"A parábola cruza o eixo x nesses pontos."}},
  {id:"vertex",start:32,end:39,data:{title:"Vértice: (2, −1)",subtitle:"O eixo de simetria é x = 2."}},
- {id:"closing",start:39,end:45,data:{title:"UMA EXPRESSÃO. UMA CURVA. UMA IDEIA.",subtitle:"MathLab Motion Lab"}}
+ {id:"closing",start:39,end:45,holdAtEnd:true,data:{title:"UMA EXPRESSÃO. UMA CURVA. UMA IDEIA.",subtitle:"MathLab Motion Lab"}}
 ]);
