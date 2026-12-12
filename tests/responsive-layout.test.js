@@ -151,3 +151,13 @@ test("fitQuadraticLayout respeita a altura disponível sem remover conteúdo",()
 
 
 test("marcador losangular usa geometria própria sem arco artificial",()=>{let arcs=0,lines=0,fills=0;const ctx={save(){},restore(){},beginPath(){},arc(){arcs++;},moveTo(){},lineTo(){lines++;},fill(){fills++;}};drawPoint(ctx,{x:10,y:10},{shape:"diamond",radius:6});assert.equal(arcs,0);assert.equal(lines,4);assert.equal(fills,1);});
+
+
+test("fitQuadraticLayout mantém largura geométrica segura com DevTools acoplado",()=>{
+ const L=fitQuadraticLayout({maxWidth:180,maxHeight:500,scenes});
+ assert.equal(L.width,360);
+ assert.ok(L.plot.width>0);
+ assert.ok(L.plot.height>0);
+ assert.ok(L.plot.left>=0);
+ assert.ok(L.plot.right<=L.width);
+});
