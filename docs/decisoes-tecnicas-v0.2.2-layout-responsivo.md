@@ -29,7 +29,7 @@ Observação sobre a escala original: o viewport de 1920×1080 com margem 120 te
 ## 3. Estratégia
 
 - **Preservado:** janela `x∈[-1,5]`, `y∈[-2,5]`, razão `x:y = 7:3` (área plotável com altura = 0,5 × largura), curva amostrada de `f(x)` com 361 pontos, posições de raízes, vértice, intercepto e eixo de simetria.
-- **Muda só o tamanho absoluto** da área plotável. Em 1920×1080 (quadro de filme) ela passa de 1680×840 para ≈1622×811, para abrir espaço ao cabeçalho sem sobrepor o título. A razão de escala é a mesma.
+- **Muda só o tamanho absoluto** da área plotável. Em 1920×1080 (quadro de filme) ela passa de 1680×840 para ≈1596×798, para abrir espaço ao cabeçalho sem sobrepor o título. A razão de escala é a mesma.
 - **Tipografia com critério próprio.** Cada papel interpola entre um piso legível (largura 360) e o tamanho do filme (largura 1920):
 
 | Papel | Piso (360) | Filme (1920) |
