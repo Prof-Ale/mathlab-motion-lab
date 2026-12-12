@@ -191,7 +191,9 @@ function buildLayout({width,height,scenes,measure,labelMode}){
  */
 export function fitQuadraticLayout({maxWidth,maxHeight=Infinity,minWidth=560,scenes,measure}){
  const build=w=>createQuadraticLayout({width:w,scenes,measure});
- const top=Math.max(1,Math.floor(maxWidth));
+ // Mantém geometria válida quando painéis acoplados do navegador comprimem o palco.
+ const safeMinWidth=360;
+ const top=Math.max(safeMinWidth,Math.floor(maxWidth));
  const full=build(top);
  if(full.height<=maxHeight)return full;
  let lo=Math.min(top,Math.floor(minWidth)),hi=top,best=build(lo);
