@@ -1,13 +1,13 @@
 # Contrato de projeto de animação
 
-**Status:** proposta inicial, versão 0.1.0.
+**Status:** contrato inicial formalizado, versão 0.1.0.
 **Escopo:** intercâmbio entre adaptadores de IA, MathLab Motion Lab e futura integração com MathLab Aulas Visuais.
 
 ## 1. Finalidade
 
 Definir o conjunto mínimo de informações que identifica um projeto de animação educacional, permite sua validação e possibilita sua importação por ferramentas consumidoras.
 
-Este documento estabelece o contrato conceitual inicial. Ainda não constitui um schema JSON executável nem afirma que exista um importador implementado.
+O schema normativo está em `schemas/animation-project-0.1.0.schema.json`. O validador de regras estruturais e temporais está em `src/project-validator.js`. A integração importadora no MathLab Aulas Visuais ainda não foi implementada.
 
 ## 2. Princípios
 
