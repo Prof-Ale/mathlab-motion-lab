@@ -14,7 +14,9 @@ h1{font-size:clamp(1.4rem,3vw,2.2rem);margin:0 0 6px}
 p{color:var(--muted);margin:0 0 18px}
 .stage{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 8px 30px #172b4d12}
 /* O tamanho do canvas é definido pelo script (largura e altura em px CSS); o aspect-ratio é só o valor inicial. */
-canvas{display:block;margin:0 auto;max-width:100%;aspect-ratio:16/9;height:auto}\n.graph-description{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:normal;border:0}\n.graph-description:focus{position:static;width:auto;height:auto;margin:12px;padding:12px;clip:auto;overflow:visible;background:white;border:1px solid var(--line);border-radius:8px}
+canvas{display:block;margin:0 auto;max-width:100%;aspect-ratio:16/9;height:auto}
+.graph-description{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:normal;border:0}
+.graph-description:focus{position:static;width:auto;height:auto;margin:12px;padding:12px;clip:auto;overflow:visible;background:white;border:1px solid var(--line);border-radius:8px}
 .controls{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:14px}
 .controls button{min-height:44px;border:1px solid var(--line);border-radius:8px;background:white;padding:9px 15px;font:inherit;color:var(--ink);cursor:pointer}
 .controls button:focus-visible,input:focus-visible{outline:3px solid #1769aa;outline-offset:3px}
@@ -28,6 +30,8 @@ output{font-variant-numeric:tabular-nums;min-width:68px;text-align:right}
  body{padding:12px}
  p{margin-bottom:12px}
  .controls{padding:10px;gap:10px}
+ .stage{overflow-x:auto;overscroll-behavior-x:contain}
+ canvas{max-width:none;margin:0}
 }
 /* Telas baixas em paisagem (por exemplo 1366×768): moldura compacta para os controles caberem sem rolagem. */
 @media (max-height:820px) and (min-width:900px){
