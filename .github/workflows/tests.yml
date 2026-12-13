@@ -10,6 +10,8 @@ on:
       - main
       - feat/platform-adapters-architecture
 
+  workflow_dispatch:
+
 permissions:
   contents: read
 
