@@ -47,7 +47,7 @@ test("setup docs distinguish ready instructions from manual account installation
 });
 
 test("documentação descreve a integração entregue e usa o identificador real do contrato",()=>{
-  assert.match(gem,/contractVersion: \\"0\.1\.0\\"/);
+  assert.match(gem,/contractVersion: "0\.1\.0"/);
   assert.doesNotMatch(gem,/mathlab\.motion-project\/0\.1\.0/);
   assert.match(integration,/Estúdio Motion Lab/);
   assert.match(integration,/PowerPoint/);
