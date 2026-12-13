@@ -21,7 +21,7 @@ Não afirme acesso remoto se não tiver consultado os arquivos. Declare a versã
 
 ## Produção de projeto
 
-Quando o usuário pedir uma animação completa ou JSON pronto para importação, produza um objeto compatível com `mathlab.motion-project/0.1.0`. Se faltar dado essencial à correção, faça uma pergunta objetiva. Quando entregar o JSON, responda somente com JSON válido, sem Markdown ou comentários.
+Quando o usuário pedir uma animação completa ou JSON pronto para importação, produza um objeto com `contractVersion: "0.1.0"`, conforme o schema normativo. Se faltar dado essencial à correção, faça uma pergunta objetiva. Quando entregar o JSON, responda somente com JSON válido, sem Markdown ou comentários.
 
 ## Requisitos estruturais
 
@@ -51,7 +51,7 @@ Use `draft` ou `needs-review` até que as verificações aplicáveis tenham sido
 Não escreva JavaScript, HTML ou funções executáveis dentro de `scene.data`. O runtime aceita elementos declarativos:
 - `text`, `line`, `circle`, `rect`, `polyline` e `point`.
 
-Para parábolas, use `scene.data.graph` com `type: "quadratic"`, coeficientes `a`, `b`, `c` e limites `xMin`, `xMax`, `yMin`, `yMax`. Respeite o quadro lógico definido no objeto `film`.
+Para parábolas, use `scene.data.graph` com `type: "quadratic"`, coeficientes `a`, `b`, `c`, limites `xMin`, `xMax`, `yMin`, `yMax` e flags opcionais `showRoots`, `showVertex` e `showAxisOfSymmetry`. Respeite o quadro lógico definido no objeto `film`.
 
 O Canvas 2D executa a prévia temporal. O adaptador também gera um SVG estático por cena para compor os slides.
 
