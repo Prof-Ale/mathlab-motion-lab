@@ -10,8 +10,12 @@ O MathLab Motion Lab é o laboratório de concepção, produção e validação 
 
 - Versão: **0.2.0 experimental**
 - Núcleos implementados: Scene Engine e Animation Engine Canvas 2D.
+- Contrato 0.1.0 validado independentemente com JSON Schema Draft 2020-12, Ajv e formatos habilitados.
+- Integração com MathLab Aulas Visuais: estúdio de autoria, prévia temporal Canvas 2D, slides HTML temporizados e transições no PowerPoint.
+- Ponte privada MRD: exportação controlada de metadados, sem PDFs, textos integrais ou IDs do Drive.
 - Primeiro caso integrado: função quadrática `f(x) = x² − 4x + 3`.
 - Áudio e exportação de vídeo ainda não implementados.
+- O PowerPoint representa cenas como slides temporizados com transições; não incorpora o Canvas como objeto editável.
 
 ## Estrutura
 
@@ -21,7 +25,8 @@ O MathLab Motion Lab é o laboratório de concepção, produção e validação 
 - `src/canvas2d.js`: primitivas de desenho Canvas 2D.
 - `examples/funcao-quadratica/`: modelo matemático, roteiro, renderização e demonstração web.
 - `tests/`: testes de tempo, geometria, matemática e reprodução.
-- `docs/`: arquitetura, especificações, pedagogia, identidade visual e decisões técnicas.
+- `skills/chatgpt/` e `skills/gemini/`: instruções dos adaptadores para GPT e Gem.
+- `docs/`: arquitetura, especificações, pedagogia, identidade visual, integração e decisões técnicas.
 
 ## Executar a demonstração
 
