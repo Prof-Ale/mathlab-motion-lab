@@ -17,6 +17,8 @@ test("adaptadores ChatGPT e Gemini usam o contrato 0.1.0 e as mesmas regras crí
     assert.match(text,/validation\.status/);
     assert.match(text,/needs-review/);
     assert.match(text,/Biblioteca MRD/);
+    assert.match(text,/showRoots/);
+    assert.match(text,/showAxisOfSymmetry/);
     assert.match(text,/Criar/);
     assert.doesNotMatch(text,/importador do MathLab Aulas Visuais ainda não foi implementado/i);
     assert.ok(name.length>0);
@@ -35,6 +37,7 @@ test("padrão compartilhado define arrays obrigatórios, renderização declarat
   assert.match(shared,/content\.sources/);
   assert.match(shared,/assets/);
   assert.match(shared,/polyline/);
+  assert.match(shared,/showVertex/);
   assert.match(shared,/Draft 2020-12/);
   assert.match(shared,/evidências/);
 });
