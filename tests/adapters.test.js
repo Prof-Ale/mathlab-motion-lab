@@ -5,6 +5,8 @@ import { readFile } from "node:fs/promises";
 const chat=await readFile(new URL("../skills/chatgpt/SKILL.md",import.meta.url),"utf8");
 const gem=await readFile(new URL("../skills/gemini/GEM.md",import.meta.url),"utf8");
 const shared=await readFile(new URL("../skills/shared/PROJECT-GENERATION.md",import.meta.url),"utf8");
+const chatSetup=await readFile(new URL("../skills/chatgpt/SETUP.md",import.meta.url),"utf8");
+const gemSetup=await readFile(new URL("../skills/gemini/SETUP.md",import.meta.url),"utf8");
 
 test("adaptadores ChatGPT e Gemini usam o contrato 0.1.0 e as mesmas regras críticas",()=>{
   for(const [name,text] of [["ChatGPT",chat],["Gemini",gem]]){
@@ -33,4 +35,11 @@ test("padrão compartilhado define arrays obrigatórios, renderização declarat
   assert.match(shared,/polyline/);
   assert.match(shared,/Draft 2020-12/);
   assert.match(shared,/evidências/);
+});
+
+test("setup docs distinguish ready instructions from manual account installation",()=>{
+  assert.match(chatSetup,/ação.*manual|realizada na conta/i);
+  assert.match(gemSetup,/ação manual|dependem de ação manual/i);
+  assert.match(chatSetup,/animation-project-0\.1\.0\.schema\.json/);
+  assert.match(gemSetup,/animation-project-0\.1\.0\.schema\.json/);
 });
