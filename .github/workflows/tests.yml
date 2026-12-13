@@ -5,12 +5,12 @@ on:
     branches:
       - main
       - feat/scene-engine-core-v0.1
-      - feat/platform-adapters-architecture
-      - fix/contract-validator-parity
   pull_request:
     branches:
       - main
       - feat/platform-adapters-architecture
+
+  workflow_dispatch:
 
 permissions:
   contents: read
