@@ -4,7 +4,7 @@
 
 Definir uma arquitetura única para conceber, validar, armazenar e distribuir animações educacionais produzidas com apoio de diferentes agentes de IA e consumidas pelo MathLab Aulas Visuais.
 
-O núcleo técnico e pedagógico permanece independente da plataforma. ChatGPT e Gemini atuam como adaptadores de produção. O MathLab Aulas Visuais atua como consumidor dos projetos aprovados.
+O núcleo técnico e pedagógico permanece independente da plataforma. ChatGPT e Gemini atuam como adaptadores de produção. O MathLab Aulas Visuais atua como consumidor, ambiente de prévia e organizador de materiais produzidos pelo Motion Lab.
 
 ## 2. Princípio arquitetural
 
@@ -28,7 +28,7 @@ Oferece as mesmas competências e critérios do adaptador ChatGPT, expressos no 
 
 ### 3.4 Integração MathLab Aulas Visuais
 
-Importa, verifica e apresenta projetos aprovados. O MathLab Aulas Visuais consome um formato documentado e versionado, sem depender de instruções internas de um agente específico.
+Importa JSON Motion Lab 0.1.0, valida estrutura e regras temporais, executa prévia Canvas 2D, preserva o projeto original e organiza as cenas como material MathLab. O HTML exportado reproduz a sequência temporal; o PowerPoint usa slides temporizados com transições. O consumidor não aprova automaticamente matemática, pedagogia ou currículo.
 
 ## 4. Fluxo de produção
 
@@ -39,8 +39,8 @@ Importa, verifica e apresenta projetos aprovados. O MathLab Aulas Visuais consom
 5. Executar a animação no Motion Lab.
 6. Realizar auditorias e registrar evidências e limitações.
 7. Empacotar o projeto aprovado.
-8. Importar no MathLab Aulas Visuais.
-9. Verificar a apresentação no contexto de uso, inclusive em apostilas quando aplicável.
+8. Importar e pré-visualizar no MathLab Aulas Visuais.
+9. Conferir a apresentação no contexto de uso, inclusive HTML e PowerPoint.
 
 ## 5. Autoridade e precedência
 
@@ -73,8 +73,8 @@ A estrutura acima é uma organização-alvo. Diretórios e módulos só devem se
 
 ## 7. Limites atuais
 
-Esta arquitetura não declara implementados Audio Engine, exportação de vídeo estável, editor visual, importador no MathLab Aulas Visuais, validação visual automatizada por comparação de pixels ou integração automática com ChatGPT ou Gemini. Esses itens exigem implementação e testes próprios.
+Esta arquitetura não declara implementados Audio Engine, exportação de vídeo estável, validação visual automatizada por comparação de pixels ou instalação/publicação automática dos GPTs e Gems nas contas do usuário. Esses itens exigem implementação e testes próprios.
 
 ## 8. Piloto de referência
 
-O primeiro piloto será a função quadrática já existente, f(x) = x² − 4x + 3. O piloto deve testar o percurso completo entre especificação, produção, validação, execução e importação, sem modificar arquivos de referência protegidos sem autorização expressa.
+O primeiro piloto será a função quadrática já existente, f(x) = x² − 4x + 3. O piloto testa o percurso entre especificação, produção, validação, execução, importação e exportação de slides, sem modificar arquivos de referência protegidos sem autorização expressa.
