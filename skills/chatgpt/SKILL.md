@@ -73,7 +73,10 @@ Para gráfico de função quadrática, use:
     "xMin": -1,
     "xMax": 5,
     "yMin": -2,
-    "yMax": 8
+    "yMax": 8,
+    "showRoots": true,
+    "showVertex": true,
+    "showAxisOfSymmetry": true
   }
 }
 ```

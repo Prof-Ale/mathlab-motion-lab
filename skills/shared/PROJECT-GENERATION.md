@@ -31,7 +31,7 @@ Não acrescente campos desconhecidos. Não inclua texto fora do JSON quando o us
 - `background`;
 - `title`;
 - `elements`, com tipos `text`, `line`, `circle`, `rect`, `polyline` e `point`;
-- `graph`, com tipo `quadratic`, coeficientes `a`, `b`, `c` e limites do plano.
+- `graph`, com tipo `quadratic`, coeficientes `a`, `b`, `c`, limites do plano e flags opcionais `showRoots`, `showVertex` e `showAxisOfSymmetry`.
 
 Os dados são declarativos. Não inclua código executável, HTML, JavaScript ou URLs remotas como comandos.
 
