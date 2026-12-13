@@ -16,7 +16,7 @@ A saída completa deve obedecer a `schemas/animation-project-0.1.0.schema.json`.
 - `contractVersion`, `projectId`;
 - `metadata`;
 - `learning`;
-- `content`, com `sources` como array obrigatório;
+- `content.sources` como array obrigatório;
 - `film`;
 - `scenes`;
 - `assets` como array obrigatório;
