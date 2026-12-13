@@ -47,3 +47,13 @@ Verificar cálculos, quadros de início e transição, sobreposição, cortes, c
 ## Referências internas
 
 Consulte `docs/` para arquitetura, especificação, pedagogia, identidade visual e validação.
+
+## Contrato e integração 0.2
+
+Projetos importáveis devem obedecer ao contrato `0.1.0` definido em `schemas/animation-project-0.1.0.schema.json`. Use o validador independente Draft 2020-12 e o validador JavaScript. Arrays obrigatórios permanecem presentes mesmo vazios. Não declare `approved` sem evidências, revisor e data.
+
+O MathLab Aulas Visuais possui um Estúdio Motion Lab no grupo Criar, com importação JSON, prévia temporal Canvas 2D, reprodução, pausa, busca temporal, salvamento como material e encaminhamento para Slides. O HTML reproduz a sequência de cenas; o PowerPoint usa slides temporizados com transições.
+
+A Biblioteca MRD continua privada. A integração aceita somente exportação `mathlab.biblioteca-export/1` com metadados autorizados. Não acesse nem exporte PDFs, texto integral, IDs ou caminhos internos do Drive.
+
+Para instruções específicas dos adaptadores, consulte `skills/chatgpt/SKILL.md`, `skills/gemini/GEM.md` e `skills/shared/PROJECT-GENERATION.md`.
