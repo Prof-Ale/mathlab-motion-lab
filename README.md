@@ -25,7 +25,7 @@ O MathLab Motion Lab é o laboratório de concepção, produção e validação 
 - `src/canvas2d.js`: primitivas de desenho Canvas 2D.
 - `examples/funcao-quadratica/`: modelo matemático, roteiro, renderização e demonstração web.
 - `tests/`: testes de tempo, geometria, matemática e reprodução.
-- `skills/chatgpt/` e `skills/gemini/`: instruções dos adaptadores para GPT e Gem.
+- `skills/chatgpt/` e `skills/gemini/`: instruções dos adaptadores para GPT e Gem, com guias de configuração manual em `SETUP.md`.
 - `docs/`: arquitetura, especificações, pedagogia, identidade visual, integração e decisões técnicas.
 
 ## Executar a demonstração
