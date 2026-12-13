@@ -1,0 +1,94 @@
+{
+  "contractVersion": "0.1.0",
+  "projectId": "funcao-quadratica-piloto",
+  "metadata": {
+    "title": "Função quadrática",
+    "language": "pt-BR",
+    "author": "MathLab",
+    "projectVersion": "1.0.0",
+    "description": "Animação de f(x) = x² − 4x + 3."
+  },
+  "learning": {
+    "stage": "9º ano do Ensino Fundamental",
+    "audience": "Estudantes do 9º ano",
+    "objective": "Identificar raízes, vértice e concavidade de uma função quadrática.",
+    "priorKnowledge": [
+      "Plano cartesiano",
+      "Expressões algébricas"
+    ]
+  },
+  "content": {
+    "domain": "Matemática",
+    "concepts": [
+      "Função quadrática",
+      "Raízes",
+      "Vértice",
+      "Concavidade"
+    ],
+    "formulas": [
+      {
+        "expression": "f(x) = x² − 4x + 3",
+        "meaning": "Lei da função apresentada."
+      }
+    ],
+    "sources": []
+  },
+  "film": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration": 45
+  },
+  "scenes": [
+    {
+      "id": "opening",
+      "start": 0,
+      "end": 5,
+      "pedagogicalPurpose": "Apresentar o problema e o tema.",
+      "content": [
+        "Função quadrática"
+      ],
+      "visual": {
+        "description": "Título central com fundo limpo.",
+        "motion": "Entrada gradual."
+      },
+      "textEquivalent": "A animação apresenta o estudo de uma função quadrática."
+    },
+    {
+      "id": "roots",
+      "start": 5,
+      "end": 15,
+      "pedagogicalPurpose": "Relacionar as raízes aos pontos de interseção com o eixo x.",
+      "content": [
+        "Raízes x = 1 e x = 3"
+      ],
+      "visual": {
+        "description": "Parábola e dois marcadores distintos no eixo x."
+      },
+      "textEquivalent": "As raízes da função são 1 e 3."
+    }
+  ],
+  "assets": [],
+  "accessibility": {
+    "essentialInformationHasTextEquivalent": true,
+    "colorNotSoleCarrier": true,
+    "audioNotRequired": true,
+    "keyboardReviewRequired": true,
+    "notes": [
+      "Descrição textual acompanha a representação gráfica."
+    ]
+  },
+  "validation": {
+    "status": "draft",
+    "checks": [
+      {
+        "name": "Revisão matemática",
+        "status": "not-run",
+        "evidence": "Ainda não executada."
+      }
+    ],
+    "limitations": [
+      "Exemplo de contrato, ainda não executado no navegador."
+    ]
+  }
+}
