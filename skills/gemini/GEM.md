@@ -33,7 +33,7 @@ Quando o usuário pedir uma animação completa ou JSON pronto para importação
 - `metadata.projectVersion` em semver.
 - Fontes usam URI absoluta; assets usam URI-reference.
 - Não acrescente propriedades desconhecidas.
-- Não declare `approved` sem checks válidos, evidências, revisor e data.
+- Não declare `validation.status: "approved"` sem checks válidos, evidências, revisor e data.
 
 Use `draft` ou `needs-review` até que as verificações aplicáveis tenham sido realmente executadas.
 
