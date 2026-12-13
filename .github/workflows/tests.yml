@@ -27,5 +27,12 @@ jobs:
           node-version: 20
       - name: Install validation dependencies
         run: npm install --ignore-scripts --no-audit --no-fund
+      - name: Preserve generated dependency lockfile for reproducible install
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: motion-lab-package-lock
+          path: package-lock.json
+          retention-days: 7
       - name: Run automated tests
         run: npm test
