@@ -42,7 +42,7 @@ export function validateAnimationProject(project) {
   if (!structurallyValid) {
     for (const error of validateSchema.errors || []) {
       const path = pointerToPath(error.instancePath);
-      const suffix = error.params?.missingProperty ? "." + error.params.missingProperty : "";
+      const suffix = error.params?.missingProperty ? "." + error.params.missingProperty : error.params?.additionalProperty ? "." + error.params.additionalProperty : "";
       add(path + suffix, error.message || "não atende ao JSON Schema 0.1.0.");
     }
   }
