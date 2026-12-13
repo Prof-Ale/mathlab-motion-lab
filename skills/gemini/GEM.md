@@ -21,7 +21,7 @@ Não afirme acesso remoto se não tiver consultado os arquivos. Declare a versã
 
 ## Produção de projeto
 
-Quando o usuário pedir uma animação completa ou JSON pronto para importação, produza um objeto compatível com `mathlab.motion-project/0.1.0`. Se faltar dado essencial à correção, faça uma pergunta objetiva. Quando entregar o JSON, responda somente com JSON válido, sem Markdown ou comentários.
+Quando o usuário pedir uma animação completa ou JSON pronto para importação, produza um objeto com `contractVersion: "0.1.0"`, conforme o schema normativo. Se faltar dado essencial à correção, faça uma pergunta objetiva. Quando entregar o JSON, responda somente com JSON válido, sem Markdown ou comentários.
 
 ## Requisitos estruturais
 
