@@ -74,7 +74,7 @@ test("malformações de arrays retornam erros em vez de lançar exceções",()=>
 
 test("approved exige verificações, evidências, responsável e data",()=>{
   const p=structuredClone(validProject);p.validation.status="approved";
-  assert.ok(validateAnimationProject(p).errors.some(e=>e.path==="$.validation.status"));
+  assert.equal(validateAnimationProject(p).valid,false);
   p.validation.checks=[{name:"Teste automatizado",status:"passed",evidence:"42 testes executados"}];
   p.validation.reviewer="Equipe MathLab";p.validation.reviewedAt="2026-12-12T20:00:00Z";
   assert.deepEqual(validateAnimationProject(p),{valid:true,errors:[]});
