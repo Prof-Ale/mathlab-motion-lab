@@ -23,26 +23,33 @@ O MathLab Motion Lab é o laboratório de concepção, produção e validação 
 - `src/scene-engine.js`: validação e resolução temporal de cenas.
 - `src/animation-engine.js`: renderização por instante e controlador de reprodução.
 - `src/canvas2d.js`: primitivas de desenho Canvas 2D.
-- `examples/funcao-quadratica/`: modelo matemático, roteiro, renderização e demonstração web.
-- `tests/`: testes de tempo, geometria, matemática e reprodução.
-- `skills/chatgpt/` e `skills/gemini/`: instruções dos adaptadores para GPT e Gem, com guias de configuração manual em `SETUP.md`.
+- `src/project-validator.js`: validador estrutural, temporal e semântico do contrato de projeto 0.1.0.
+- `schemas/`: JSON Schema normativo do contrato (`animation-project-0.1.0.schema.json`).
+- `examples/funcao-quadratica/`: modelo matemático, layout responsivo, roteiro, renderização e demonstração web.
+- `examples/contract/`: exemplos do contrato de intercâmbio, incluindo o piloto de função quadrática.
+- `integration/mathlab-aulas-visuais/`: estado, responsabilidades e critério de aceite da integração com o MathLab Aulas Visuais.
+- `tests/`: testes de tempo, geometria, matemática, reprodução, layout responsivo e conformidade do contrato.
+- `skills/chatgpt/` e `skills/gemini/`: instruções dos adaptadores para GPT e Gem, com guias de configuração manual em `SETUP.md`; `skills/shared/`: instruções compartilhadas de geração de projeto.
 - `docs/`: arquitetura, especificações, pedagogia, identidade visual, integração e decisões técnicas.
 
 ## Executar a demonstração
 
-Sirva a raiz do repositório por HTTP para permitir os módulos ES do navegador:
+Sirva a raiz do repositório por HTTP para permitir os módulos ES do navegador. Sem instalar dependências novas, por exemplo:
 
 ```bash
-npx serve .
+python3 -m http.server 8765
 ```
+
+(`npx serve .` também funciona, mas baixa um pacote que não é dependência declarada deste repositório.)
 
 Abra `/examples/funcao-quadratica/` no navegador. A demonstração oferece reprodução, pausa, reinício e busca temporal.
 
 ## Testes
 
-Requisitos: Node.js 20 ou superior.
+Requisitos: Node.js 20 ou superior. Em um clone limpo, instale primeiro as dependências de validação travadas no `package-lock.json` (Ajv e ajv-formats); sem isso, os testes de conformidade do schema falham por módulo ausente:
 
 ```bash
+npm ci
 npm test
 ```
 
@@ -64,6 +71,8 @@ Os testes automatizados verificam contratos temporais, transformações geométr
 - [Identidade visual](docs/identidade-visual.md)
 - [Plano de validação](docs/plano-validacao.md)
 - [Decisões técnicas](docs/decisoes-tecnicas-v0.1.md)
+- [Contrato de projeto 0.1.0](docs/contrato-projeto.md)
+- [Integração com MathLab Aulas Visuais](integration/mathlab-aulas-visuais/README.md)
 - [Skill](SKILL.md)
 
 ## Licença

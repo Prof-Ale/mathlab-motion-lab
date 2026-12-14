@@ -41,4 +41,4 @@ A MRD permanece privada. O consumidor aceita somente a exportação `mathlab.bib
 
 ## Critério de aceite do primeiro piloto
 
-A animação de função quadrática deve ser importada sem alteração de coeficientes, raízes, vértice, intercepto, eixo de simetria, sequência temporal ou descrições acessíveis. A prévia no navegador, o HTML temporal e o PowerPoint temporizado devem ser verificados separadamente.
+A animação de função quadrática deve ser importada sem alteração de coeficientes, raízes, vértice, intercepto, eixo de simetria, sequência temporal ou descrições acessíveis. A geometria de apresentação deve preservar a razão de escala x:y de 7:3 do desenho original (280 px/unidade em x e 120 px/unidade em y), sem conversão para 1:1, na prévia no navegador, no HTML temporal e no PowerPoint temporizado, que devem ser verificados separadamente. Pendência conhecida (homologação de 2026-12-14): a razão 7:3 ainda não é preservada nas saídas integradas; este critério só deve ser marcado como atendido após correção e verificação nas três saídas.
