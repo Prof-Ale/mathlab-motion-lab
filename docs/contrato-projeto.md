@@ -1,13 +1,13 @@
 # Contrato de projeto de animação
 
 **Status:** contrato inicial formalizado, versão 0.1.0.
-**Escopo:** intercâmbio entre adaptadores de IA, MathLab Motion Lab e futura integração com MathLab Aulas Visuais.
+**Escopo:** intercâmbio entre adaptadores de IA, MathLab Motion Lab e MathLab Aulas Visuais (integração implementada; ver `integration/mathlab-aulas-visuais/README.md`).
 
 ## 1. Finalidade
 
 Definir o conjunto mínimo de informações que identifica um projeto de animação educacional, permite sua validação e possibilita sua importação por ferramentas consumidoras.
 
-O schema normativo está em `schemas/animation-project-0.1.0.schema.json`. O validador de regras estruturais e temporais está em `src/project-validator.js`. A integração importadora no MathLab Aulas Visuais ainda não foi implementada.
+O schema normativo está em `schemas/animation-project-0.1.0.schema.json`. O validador de regras estruturais e temporais está em `src/project-validator.js`. A integração importadora no MathLab Aulas Visuais está implementada: o Estúdio Motion Lab importa o JSON 0.1.0, valida estrutura e regras temporais, oferece prévia Canvas 2D, salva como material preservando o projeto original e exporta slides HTML temporizados e PowerPoint com transições temporizadas. A importação não equivale à aprovação matemática, pedagógica ou curricular; a conferência humana continua obrigatória.
 
 ## 2. Princípios
 
@@ -63,6 +63,6 @@ O estado approved só pode ser atribuído quando os critérios aplicáveis tiver
 
 O importador deverá verificar contractVersion antes de processar o projeto. Versões incompatíveis devem gerar erro explícito. Migrações entre versões devem ser documentadas e testadas.
 
-## 9. Próxima etapa técnica
+## 9. Estado da implementação
 
-Converter esta proposta em JSON Schema formal, com exemplos válidos e inválidos, testes de conformidade e política de compatibilidade. A implementação deve ocorrer em branch própria e não deve alterar os motores protegidos.
+O JSON Schema formal (Draft 2020-12) está publicado em `schemas/animation-project-0.1.0.schema.json`, com exemplos válidos em `examples/contract/` (`valid-project.json` e o piloto `funcao-quadratica-project.json`). Casos inválidos são cobertos por mutação nos testes de conformidade (`tests/schema-conformance.test.js`, com Ajv e formatos habilitados) e do validador JavaScript (`tests/project-validator.test.js`), que também verifica regras semânticas não expressas pelo schema (por exemplo, `approved` exige checks executados, evidências, revisor e data). A política de compatibilidade é a da seção 8. Alterações futuras do contrato devem ocorrer em branch própria e não devem alterar os motores protegidos.

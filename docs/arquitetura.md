@@ -31,6 +31,7 @@ Separar conteúdo pedagógico, roteiro, linha temporal, renderização, áudio e
 O exemplo `examples/funcao-quadratica/` separa:
 
 - `model.js`: coeficientes, função, raízes, vértice, intercepto e cenas.
+- `layout.js`: layout responsivo do plano cartesiano, preservando a razão de escala x:y de 7:3 (280 px/unidade em x e 120 px/unidade em y no desenho original) em todos os tamanhos.
 - `render.js`: composição gráfica de cada cena.
 - `index.html`: interface de reprodução, pausa, reinício e busca.
 
@@ -46,7 +47,7 @@ A função é `f(x) = x² − 4x + 3`, com raízes 1 e 3, vértice (2, −1), ei
 
 ## Limitações atuais
 
-Ainda não há Audio Engine, exportação de vídeo, editor visual, adaptação automática de densidade de pixels nem suíte de regressão visual em navegador. Os testes de Canvas usam contexto simulado e verificam o contrato de chamadas, não a qualidade estética dos pixels.
+Ainda não há Audio Engine, exportação de vídeo nem editor visual. A adaptação de densidade de pixels existe: a engine aceita `pixelRatio` e `resize(largura, altura, pixelRatio)`, e a demonstração usa `window.devicePixelRatio` (limitado a 3), desenhando em pixels CSS. A captura visual em navegador existe como script manual (`tests/visual-audit/capture-pr3.py`), mas não é uma suíte de regressão visual executada no CI. Os testes de Canvas usam contexto simulado e verificam o contrato de chamadas, não a qualidade estética dos pixels.
 
 ## Próximas etapas
 

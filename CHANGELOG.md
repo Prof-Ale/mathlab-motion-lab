@@ -4,7 +4,13 @@ Mudanças relevantes do MathLab Motion Lab serão registradas aqui.
 
 ## [Unreleased]
 
+> Conteúdo já incorporado à `main` e aguardando a numeração da próxima versão; nenhum item abaixo deve ser lido como ainda não implementado.
+
 ### Adicionado
+- Contrato de projeto de animação 0.1.0: JSON Schema Draft 2020-12 em `schemas/`, validador JavaScript em `src/project-validator.js`, exemplos em `examples/contract/` e testes de conformidade com Ajv.
+- Integração com o MathLab Aulas Visuais: Estúdio Motion Lab com importação do JSON 0.1.0, prévia Canvas 2D, salvamento como material preservando o projeto original, slides HTML temporizados e PowerPoint com transições temporizadas (ver `integration/mathlab-aulas-visuais/README.md`).
+- Ponte privada com a Biblioteca MRD: consumo somente da exportação controlada de metadados `mathlab.biblioteca-export/1`, sem PDFs, textos integrais ou IDs do Drive.
+- `package-lock.json` e CI com instalação reproduzível via `npm ci`.
 - Animation Engine Canvas 2D com renderização determinística por instante.
 - Primitivas de desenho para grade, eixos, polilinhas, pontos e textos.
 - Transformações geométricas entre coordenadas de mundo e de tela.

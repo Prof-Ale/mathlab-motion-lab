@@ -1,3 +1,3 @@
 # Scene Engine
 
-Ponto de extensão para entidades matemáticas, coordenadas, câmera, escalas e composição.
+Implementado em `src/scene-engine.js` (validação e resolução temporal de cenas em intervalos semiabertos). Entidades matemáticas, câmera e composição generalizadas permanecem pontos de extensão futuros.
